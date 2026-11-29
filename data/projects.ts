@@ -38,7 +38,7 @@ export interface Project {
 
 const projectsData: Project[] = [
   {
-    id: "17b4bb3c-faff-4387-bf32-b1fa0a410527",
+    id: "e-training-management-system",
     num: "01",
     Title: "نظام التدريب الالكتروني(Full Stack Developer) ",
     Description:
@@ -99,7 +99,7 @@ const projectsData: Project[] = [
   },
 
   {
-    id: "ff88e45e-0b4b-48e5-a2b0-21c0a7c81f9c",
+    id: "school-leadership-system",
     num: "02",
     Title: "نظام القيادة المدرسية (Full Stack Developer)",
     Description:
@@ -157,7 +157,7 @@ const projectsData: Project[] = [
   },
   {
     num: "03",
-    id: "89afb0cd-ee33-46dd-83ce-642ff933590c",
+    id: "educational-supervisor-visits",
     Title: "برنامج زيارات المشرفين التربويين (Full Stack Developer) ",
     Description:
       "برنامج إلكتروني يعمل على شبكة الانترنت بتقنيات الويب ، حيث يقوم البرنامج بحوسبة الخطة الإشرافية للمشرفين التربويين , واتمته التقارير الفنية للمشرفين و تقديم بيانات إحصائية تخص تطورات العملية التعليمية بصورة دورية بمكتب التعليم بمحافظة الرين",
@@ -230,7 +230,7 @@ const projectsData: Project[] = [
   },
   {
     num: "04",
-    id: "58c27c03-ef89-4779-8781-01c5a574f112",
+    id: "madrasati-analytics",
     Title: "برنامج احصائيات منصة مدرستي (Full Stack Developer) ",
     Description:
       'برنامج إلكتروني يعمل على شبكة الانترنت بتقنيات الويب، حيث يقوم النظام بمتابعة الأداء التعليمي والمدرسي في فترة التعليم عن بعد "فيروس كورونا، حيث يقوم بمعالجة ملفات البيانات الوزارية الخاصة بمنصة مدرستي والتي يفوق عدد سجلاتها 22000 ألف سجل عند كل تحديث ويعمل على قياس الاداء والتفاعل، والاطلاع على نسب التغيير في التفاعل عبر منصة مدرستي بإدارة التعليم بمحافظة القويعية Adaa.app',
@@ -311,7 +311,7 @@ const projectsData: Project[] = [
   },
   {
     num: "05",
-    id: "db287f56-a7a2-4b40-ad16-3afea7559793",
+    id: "supervisory-notes-achievement",
     Title: "نظام متابعة الملاحظات والتحصيل الدراسي",
     Description:
       " نظام متابعة ملاحظات الزيارات الإشرافية ومتابعة التحصيل الدراسي",
@@ -382,7 +382,7 @@ const projectsData: Project[] = [
   },
   {
     num: "06",
-    id: "c075c1a4-722e-4efb-aab9-fbf2ee715a2e",
+    id: "django-nextjs-portfolio",
     Title: "موقعي الشخصي ومعرض الأعمال",
     Description: " موقع شخصي ومعرض الاعمال والمشاريع التي عملت عليها",
     WDate: "https://github.com/mhuwaimel/Django-Nextjs-Portfolio-Arabic",
@@ -418,7 +418,7 @@ const projectsData: Project[] = [
   },
   {
     num: "07",
-    id: "b8927016-8f85-480f-a487-1fe185651960",
+    id: "kashif-omr",
     Title: "برنامج التصحيح الآلي “كاشف” OMR",
     Description:
       " حل يستخدم تقنية الرؤية الحاسوبية Computer Vision لتصحيح الآلاف من أوراق الإجابات بدقة وكفاءة عالية. لا يقتصر دور البرنامج على التصحيح فحسب، بل يمتد ليشمل تحليل نتائج الطلاب، مما يوفر رؤى قيمة حول نسب التغيير والتحسين بين الاختبارات المختلفة. كما يعمل البرنامج على ربط كل سؤال بمهارة محددة من المهارات المستهدفة لدى الطلاب، مما يسهم في تعزيز العملية التعليمية وتطويرها",
@@ -486,7 +486,7 @@ const projectsData: Project[] = [
   },
   {
     num: "08",
-    id: "16d754d2-62b6-43b0-bc0a-bbe931250e85",
+    id: "nextjs-portfolio",
     Title: "موقعي الشخصي ",
     Description: " موقع شخصي ومعرض الاعمال والمشاريع التي عملت عليها",
 
@@ -530,7 +530,7 @@ const projectsData: Project[] = [
   },
   {
     num: "09",
-    id: "abf488ec-26b6-4f19-84dd-f3466d4566f2",
+    id: "sanad-education-platform",
     Title: "منصة سند التعليمية",
     Description: "سند منصة تعليمية متكاملة وجاهزة للإنتاج للتحضير للاختبارات المعيارية. تدعم المنصة اختبار القدرات العامة، قدرات الجامعيين، التحصيلي، اختبار STEP للغة الإنجليزية، دروس فيديو منظّمة، اختبارات تفاعلية بصيغة الاختبارات الرسمية، وتتبعًا شاملًا لتقدم المستخدم.",
 
