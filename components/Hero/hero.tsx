@@ -119,7 +119,7 @@ export default function Hero() {
                     style={{ background: "var(--border)" }}
                   />
                 )}
-                <a href={s.link}>
+                <Link href={s.link}>
                   {" "}
                   <div>
                     <div
@@ -135,7 +135,7 @@ export default function Hero() {
                       {s.l}
                     </div>
                   </div>
-                </a>
+                </Link>
               </div>
             ))}
           </div>
@@ -169,6 +169,7 @@ export default function Hero() {
                   src="/assets/hero.jpg"
                   fill
                   priority
+                  sizes="(max-width: 768px) 100vw, 40vw"
                   className="object-cover transition-all duration-500 hover:scale-125"
                 />
               </div>

@@ -1,8 +1,7 @@
-import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import ProjectGallery from "@/components/Projects/project-gallery";
-import { siteConfig } from "@/config/seo";
+import { createPageMetadata, siteConfig } from "@/config/seo";
 import projectsData from "@/data/projects";
 
 interface ProjectDetailsProps {
@@ -11,7 +10,7 @@ interface ProjectDetailsProps {
 
 export const generateMetadata = async ({
   params,
-}: ProjectDetailsProps): Promise<Metadata> => {
+}: ProjectDetailsProps) => {
   const { id } = await params;
   const project = projectsData.find((project) => project.id === id);
 
@@ -22,29 +21,26 @@ export const generateMetadata = async ({
   const title = project.Title.trim();
   const description = project.metaDescription.trim();
   const path = `/projects/${id}`;
-
-  return {
+  const metadata = createPageMetadata(
     title,
     description,
+    path,
+    `/api/og?projectId=${id}`,
+  );
+
+  return {
+    ...metadata,
     keywords: project.keyWords,
-    alternates: {
-      canonical: path,
-    },
     openGraph: {
+      ...metadata.openGraph,
       type: "article",
-      url: path,
-      title,
-      description,
-      images: [`/api/og?projectId=${id}`],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      images: [`/api/og?projectId=${id}`],
     },
   };
 };
+
+export function generateStaticParams() {
+  return projectsData.map((project) => ({ id: project.id }));
+}
 
 export default async function ProjectDetails({ params }: ProjectDetailsProps) {
   const { id } = await params;
@@ -68,13 +64,40 @@ export default async function ProjectDetails({ params }: ProjectDetailsProps) {
       url: siteConfig.url,
     },
   };
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "الرئيسية",
+        item: siteConfig.url,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "المشاريع",
+        item: `${siteConfig.url}/projects`,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: project.Title.trim(),
+        item: `${siteConfig.url}/projects/${id}`,
+      },
+    ],
+  };
 
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(projectJsonLd).replace(/</g, "\\u003c"),
+          __html: JSON.stringify([projectJsonLd, breadcrumbJsonLd]).replace(
+            /</g,
+            "\\u003c",
+          ),
         }}
       />
       <ProjectGallery projectId={id} />

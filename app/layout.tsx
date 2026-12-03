@@ -10,11 +10,12 @@ import Footer from "@/components/Shared/Footer";
 import ScrollToTop from "@/components/Shared/ScrollToTop";
 
 import { siteConfig } from "@/config/seo";
+import type { Metadata } from "next";
 import {
   tajawal,
 } from "@/config/fonts";
 
-export const metadata = {
+export const metadata: Metadata = {
   applicationName: siteConfig.name,
   metadataBase: new URL(siteConfig.url),
   robots: { index: true, follow: true, googleBot: { index: true, follow: true } },
@@ -23,31 +24,33 @@ export const metadata = {
     default: siteConfig.longTitle,
     template: `${siteConfig.title} | %s`,
   },
-  verification: { google: siteConfig.verification },
+  verification: {
+    google: siteConfig.verification,
+    other: { "msvalidate.01": siteConfig.bingVerification },
+  },
   description: siteConfig.description,
-  keywords: siteConfig.keywords,
+  keywords: [...siteConfig.keywords],
   alternates: {
     canonical: "/",
-    languages: { "ar-SA": "/" },
   },
   openGraph: {
     type: "website",
     locale: "ar_SA",
     url: "/",
-    title: siteConfig.name,
+    title: siteConfig.longTitle,
     description: siteConfig.description,
-    siteName: siteConfig.title,
-    images: "/api/og",
+    siteName: siteConfig.name,
   },
   icons: {
-    icon: "/favicon.ico",
-    shortcut: "/assets/web-app-manifest-512x512.png",
-    apple: "/assets/web-app-manifest-512x512.png",
+    icon: "/assets/favicon.ico",
+    shortcut: "/assets/favicon-32x32.png",
+    apple: "/assets/apple-touch-icon.png",
   },
+  manifest: "/manifest.webmanifest",
   twitter: {
     card: "summary_large_image",
     creator: "@mohdaziz_9",
-    images: "/api/og",
+    images: [{ url: "/api/og", width: 1200, height: 630, alt: siteConfig.name }],
     title: siteConfig.name,
     description: siteConfig.description,
   },
@@ -80,7 +83,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       data-scroll-behavior="smooth"
     >
       <head>
-        <meta name="msvalidate.01" content="9C0D081B10D033EC5667B464D310B54F" />
         <script dangerouslySetInnerHTML={{ __html: noFlashScript }} />
         <Script
           defer

@@ -6,7 +6,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = siteConfig.url;
   const staticRoutes = ["", "/experience", "/projects", "/contact", "/github"];
 
-  const projectsURL = projectsData.map((project) => ({
+  const projectsURL: MetadataRoute.Sitemap = projectsData.map((project) => ({
     url: `${baseUrl}/projects/${project.id}`,
     changeFrequency: "monthly" as const,
     priority: 0.7,

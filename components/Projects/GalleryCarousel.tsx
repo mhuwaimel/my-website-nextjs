@@ -27,7 +27,8 @@ export default function GalleryCarousel({ projectId }: { projectId: string }) {
                       width="1920"
                       height="1080"
                       className="object-cover w-full h-full aspect-video"
-                      alt={`${t.project.galleryImage} ${idxx + 1}`}
+                      alt={`${filterarray.Title}: ${t.project.galleryImage} ${idxx + 1}`}
+                      sizes="100vw"
                       priority={idxx === 0}
                     />
                   </CarouselItem>

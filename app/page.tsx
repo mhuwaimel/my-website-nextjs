@@ -5,7 +5,8 @@ export default function Home() {
   const personJsonLd = {
     "@context": "https://schema.org",
     "@type": "Person",
-    name: "محمد عبدالعزيز الهويمل",
+    "@id": `${siteConfig.url}/#person`,
+    name: siteConfig.name,
     alternateName: "Mohammed AlHuwimmel",
     url: siteConfig.url,
     image: `${siteConfig.url}/assets/hero.jpg`,
@@ -17,18 +18,28 @@ export default function Home() {
     ],
     knowsAbout: [
       "البرمجة",
-      "تطوير أنظمة الويب",
-      "التعليم",
+      "تطوير الويب",
+      "الأنظمة التعليمية",
       "الإشراف التربوي",
-      "قيادة الفرق التعليمية",
     ],
+  };
+
+  const websiteJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: siteConfig.name,
+    url: siteConfig.url,
+    inLanguage: "ar-SA",
+    publisher: { "@id": `${siteConfig.url}/#person` },
   };
 
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify([personJsonLd, websiteJsonLd]).replace(/</g, "\\u003c"),
+        }}
       />
       <Hero />
     </>

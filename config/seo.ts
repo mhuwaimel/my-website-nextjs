@@ -1,55 +1,57 @@
+import type { Metadata } from "next";
+
 export const siteConfig = {
   title: "محمد الهويمل",
   name: "محمد عبدالعزيز الهويمل",
-  longTitle: "محمد عبدالعزيز الهويمل",
-
+  longTitle: "محمد عبدالعزيز الهويمل | مطور برمجيات ومشرف تربوي",
   description:
-    "محمد عبدالعزيز الهويمل، مبرمج ومشرف تربوي يجمع بين تطوير أنظمة الويب وقيادة الفرق التعليمية وتحسين العمليات الرقمية في الميدان التعليمي.",
+    "الموقع الشخصي لمحمد عبدالعزيز الهويمل، مطور برمجيات ومشرف تربوي، ويعرض خبراته ومشاريعه في تطوير الويب والأنظمة التعليمية.",
   ogDescription:
-    "محمد عبدالعزيز الهويمل، مبرمج ومشرف تربوي يجمع بين تطوير أنظمة الويب وقيادة الفرق التعليمية وتحسين العمليات الرقمية في الميدان التعليمي.",
-  ogSiteName: "محمد بن عبدالعزيز الهويمل",
-  ogUrl: "https://www.mohamed.sa",
+    "تعرّف على خبرات ومشاريع محمد عبدالعزيز الهويمل في تطوير البرمجيات والأنظمة التعليمية.",
   ogImageUrl: "/assets/hero.jpg",
   verification: "JLL_fSfCP4IAkq_2ROym3apcpBHo27JnXR0NdDWtedk",
-  bing_verification: "9C0D081B10D033EC5667B464D310B54F",
+  bingVerification: "9C0D081B10D033EC5667B464D310B54F",
   url: "https://mohamed.sa",
   keywords: [
-    "الهويمل",
     "محمد عبدالعزيز الهويمل",
     "محمد الهويمل",
-    "محمد عبدالعزيز",
-    "هويمل",
-    "القزعان",
-    "مكتب التعليم بالرين",
-    "مكتب التعليم بمحافظةالرين",
-    "البرمجة",
-    "تعليم الرين",
-    "تعليم القويعية",
-    "القويعية",
-    "الرين",
-    "آل هويمل",
-    "ال هويمل",
-    "قزعان",
-    "آل قزعان",
-    "برمجة",
-    "بني زيد",
-    "Alhuwaimel",
-    "Alhuwimmel",
-    "قبيلة الهويمل",
-    "قبيلة ال هويمل",
-    "الهويمل الرين",
-    "عائلة ال هويمل",
-    "الهويمل القويعية",
-    "القويعية",
+    "مطور برمجيات",
+    "أنظمة تعليمية",
+    "تطوير الويب",
+    "الإشراف التربوي",
+    "معرض أعمال محمد الهويمل",
   ],
   links: {
     github: "https://github.com/mhuwaimel",
     site: "https://mohamed.sa",
   },
-  mainNav: [
-    {
-      title: "الرئيسية",
-      href: "/",
+} as const;
+
+export function createPageMetadata(
+  title: string,
+  description: string,
+  path: string,
+  image = "/api/og",
+): Metadata {
+  const url = new URL(path, siteConfig.url).toString();
+
+  return {
+    title,
+    description,
+    alternates: { canonical: path },
+    openGraph: {
+      type: "website",
+      locale: "ar_SA",
+      url,
+      title,
+      description,
+      siteName: siteConfig.name,
     },
-  ],
-};
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [image],
+    },
+  };
+}
