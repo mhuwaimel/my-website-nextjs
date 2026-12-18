@@ -40,7 +40,7 @@ export function proxy(request: NextRequest) {
     }
   }
 
-  if (!url.pathname.startsWith("/markdown/") && request.headers.get("accept")?.includes("text/markdown")) {
+  if (url.pathname !== "/markdown" && !url.pathname.startsWith("/markdown/") && request.headers.get("accept")?.includes("text/markdown")) {
     url.pathname = `/markdown${url.pathname}`;
     shouldServeMarkdown = true;
   }
