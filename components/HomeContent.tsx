@@ -1,17 +1,17 @@
 import Hero from "@/components/Hero/hero";
 import { siteConfig } from "@/config/seo";
 
-export default function Home() {
+export default function Home({ english = false }: { english?: boolean }) {
   const personJsonLd = {
     "@context": "https://schema.org",
     "@type": "Person",
     "@id": `${siteConfig.url}/#person`,
-    name: siteConfig.name,
+    name: english ? "Mohammed AlHuwimmel" : siteConfig.name,
     alternateName: "Mohammed AlHuwimmel",
     url: siteConfig.url,
     image: `${siteConfig.url}/assets/hero.jpg`,
-    description: siteConfig.description,
-    jobTitle: "مبرمج ومشرف تربوي",
+    description: english ? "Software developer and educational supervisor in Saudi Arabia." : siteConfig.description,
+    jobTitle: english ? "Software developer and educational supervisor" : "مبرمج ومشرف تربوي",
     sameAs: [
       "https://github.com/mhuwaimel",
       "https://www.linkedin.com/in/mhuwimmel/",
@@ -27,9 +27,9 @@ export default function Home() {
   const websiteJsonLd = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: siteConfig.name,
-    url: siteConfig.url,
-    inLanguage: "ar-SA",
+    name: english ? "Mohammed AlHuwimmel" : siteConfig.name,
+    url: siteConfig.url + (english ? "/en" : "/"),
+    inLanguage: english ? "en" : "ar-SA",
     publisher: { "@id": `${siteConfig.url}/#person` },
   };
 

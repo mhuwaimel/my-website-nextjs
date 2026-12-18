@@ -24,7 +24,6 @@ interface PreferencesValue {
 
 const PreferencesContext = createContext<PreferencesValue | null>(null);
 
-const DIR_KEY = "pref-dir";
 const THEME_KEY = "pref-theme";
 
 export function PreferencesProvider({
@@ -37,35 +36,19 @@ export function PreferencesProvider({
   defaultTheme?: Theme;
 }) {
   const pathname = usePathname();
-  const [dir, setDirState] = useState<Dir>(defaultDir);
+  const dir = defaultDir;
   const [theme, setThemeState] = useState<Theme>(defaultTheme);
 
   // Hydrate from localStorage after mount (the inline script in <head> already
   // applied the attributes pre-paint to avoid a flash — see layout.tsx).
   useEffect(() => {
-    const savedDir = localStorage.getItem(DIR_KEY) as Dir | null;
     const savedTheme = localStorage.getItem(THEME_KEY) as Theme | null;
     const frame = requestAnimationFrame(() => {
-      if (savedDir === "rtl" || savedDir === "ltr") setDirState(savedDir);
       if (savedTheme === "light" || savedTheme === "dark") setThemeState(savedTheme);
     });
 
     return () => cancelAnimationFrame(frame);
   }, []);
-
-  // Reflect direction onto <html> + persist.
-  useEffect(() => {
-    const html = document.documentElement;
-    html.setAttribute("dir", dir);
-    html.setAttribute("lang", dir === "rtl" ? "ar" : "en");
-    localStorage.setItem(DIR_KEY, dir);
-  }, [dir]);
-
-  useEffect(() => {
-    const page = pathname.split("/")[1] as keyof Labels["pageTitles"];
-    const title = dict[dir].pageTitles[page || "home"] ?? dict[dir].pageTitles.home;
-    document.title = page ? `${title} | ${dict[dir].pageTitles.home}` : title;
-  }, [dir, pathname]);
 
   // Reflect theme onto <html> (Tailwind `class` strategy) + persist.
   useEffect(() => {
@@ -75,11 +58,16 @@ export function PreferencesProvider({
     localStorage.setItem(THEME_KEY, theme);
   }, [theme]);
 
-  const setDir = useCallback((d: Dir) => setDirState(d), []);
+  const setDir = useCallback((next: Dir) => {
+    if (next === dir) return;
+    const path = pathname.replace(/^\/en(?=\/|$)/, "");
+    const target = next === "rtl" ? path || "/" : "/en" + (path === "/" ? "" : path);
+    window.location.assign(target + window.location.search + window.location.hash);
+  }, [dir, pathname]);
   const setTheme = useCallback((t: Theme) => setThemeState(t), []);
   const toggleDir = useCallback(
-    () => setDirState((p) => (p === "rtl" ? "ltr" : "rtl")),
-    []
+    () => setDir(dir === "rtl" ? "ltr" : "rtl"),
+    [dir, setDir]
   );
   const toggleTheme = useCallback(
     () => setThemeState((p) => (p === "light" ? "dark" : "light")),

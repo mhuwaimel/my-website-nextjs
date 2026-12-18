@@ -20,7 +20,7 @@ export function proxy(request: NextRequest) {
     .split(":")[0]
     .toLowerCase();
 
-  if (["www.mohamed.sa", "www.mohammedh.sa", "mohammedh.sa"].includes(requestHost)) {
+  if (requestHost === "www.mohamed.sa") {
     url.protocol = "https:";
     url.hostname = "mohamed.sa";
     url.port = "";

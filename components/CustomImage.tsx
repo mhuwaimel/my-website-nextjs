@@ -5,7 +5,6 @@ import React from "react";
 function CustomImage({
   alt,
   src: initialSrc,
-  priority = false,
   ...props
 }: ImageProps) {
   const [src, setSrc] = React.useState<ImageProps["src"]>(initialSrc);
@@ -17,7 +16,6 @@ function CustomImage({
       alt={alt}
       onError={() => setSrc("/notImg.jpg")}
       placeholder="blur"
-      priority={priority}
       blurDataURL="/notImg.jpg"
     />
   );

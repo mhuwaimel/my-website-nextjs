@@ -6,12 +6,12 @@ import type { Project } from "@/data/projects";
 import { StarMark } from "@/components/Shared/StarMark";
 import { usePreferences } from "@/components/providers/PreferencesProvider";
 
-export default function ProjectItem(props: Project) {
-  const { t } = usePreferences();
+export default function ProjectItem(props: Project & { featured: boolean }) {
+  const { t, dir } = usePreferences();
 
   return (
     <Link
-      href={`/projects/${props.id}`}
+      href={(dir === "rtl" ? "" : "/en") + "/projects/" + props.id}
       className="reveal group flex flex-col overflow-hidden rounded-[20px] no-underline transition-all duration-300 hover:translate-y-[-7px]"
       data-visible="true"
       style={{ background: "var(--surface)", border: "1px solid var(--border)", color: "var(--fg)" }}
@@ -22,7 +22,8 @@ export default function ProjectItem(props: Project) {
           src={props.Image}
           alt={props.Title}
           fill
-          sizes="(max-width:768px) 100vw, (max-width:1200px) 50vw, 33vw"
+          preload={props.featured}
+          sizes="(max-width:639px) 100vw, (max-width:1023px) 50vw, (max-width:1180px) 33vw, 360px"
           className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.07]"
         />
         <span
@@ -45,9 +46,9 @@ export default function ProjectItem(props: Project) {
 
       {/* Body */}
       <div className="flex flex-1 flex-col p-[19px] px-[21px]">
-        <h3 className="m-0 mb-2 line-clamp-2 font-[Cairo] text-[1.08rem] font-extrabold leading-[1.4]">
+        <h2 className="m-0 mb-2 line-clamp-2 font-[Cairo] text-[1.08rem] font-extrabold leading-[1.4]">
           {props.Title}
-        </h3>
+        </h2>
         <p className="m-0 mb-4 line-clamp-3 flex-1 text-[0.92rem] leading-[1.7]" style={{ color: "var(--muted)" }}>
           {props.Description}
         </p>

@@ -23,6 +23,9 @@ export interface Project {
   id: string;
   num: string;
   Title: string;
+  fullStack?: boolean;
+  updatedAt: string;
+  study: { ar: [string, string]; en: [string, string] };
   Description: string;
   Description_All: string;
   metaDescription: string;
@@ -40,9 +43,15 @@ const projectsData: Project[] = [
   {
     id: "e-training-management-system",
     num: "01",
-    Title: "نظام التدريب الالكتروني(Full Stack Developer) ",
+    updatedAt: "2026-12-18",
+    study: {
+      ar: ["كيف تُدار دورة التدريب؟","تبدأ العملية بترشيح المتدربين وتسجيلهم. وبعد تقييم البرنامج، يستطيع قسم التدريب والابتعاث إصدار الشهادات وطباعة التقارير من النظام نفسه."],
+      en: ["Training workflow","The training department can nominate and register participants, evaluate courses and issue certificates and reports."],
+    },
+    Title: "نظام التدريب الإلكتروني",
+    fullStack: true,
     Description:
-      " برنامج  إلكتروني يعمل على شبكة الانترنت بتنقيات الويب يقوم بحوسبة وأتمته العمليات المرتبطة  بالتدريب في قسم التدريب والابتعاث – إدارة التعليم بمحافظة القويعية. ( الترشيح في البرامج التدريبية - التسجيل - تقييم البرنامج - طباعة الشهادات - طباعة التقارير المختلفة.....)  \r\n",
+      " برنامج  إلكتروني يعمل على شبكة الإنترنت بتقنيات الويب يقوم بحوسبة وأتمتة العمليات المرتبطة  بالتدريب في قسم التدريب والابتعاث – إدارة التعليم بمحافظة القويعية. ( الترشيح في البرامج التدريبية - التسجيل - تقييم البرنامج - طباعة الشهادات - طباعة التقارير المختلفة.....)  \r\n",
     WDate:
       "https://drive.google.com/file/d/1ZQYK2VaLOc5tJKzmZjn3d2CLqgxcmkVw/view?usp=sharing",
     Image: Trainingsystem,
@@ -58,7 +67,7 @@ const projectsData: Project[] = [
       { name: "SQL-SERVER" },
     ],
     preview: "",
-    link: "https://drive.google.com/file/d/1ZQYK2VaLOc5tJKzmZjn3d2CLqgxcmkVw/view?usp=sharing-",
+    link: "https://drive.google.com/file/d/1ZQYK2VaLOc5tJKzmZjn3d2CLqgxcmkVw/view?usp=sharing",
     imgs: [
       {
         id: uuidv4(),
@@ -101,9 +110,15 @@ const projectsData: Project[] = [
   {
     id: "school-leadership-system",
     num: "02",
-    Title: "نظام القيادة المدرسية (Full Stack Developer)",
+    updatedAt: "2026-12-18",
+    study: {
+      ar: ["كيف تُنظّم ملفات الإدارة المدرسية؟","يجمع النظام إدارة الملفات وأرشفتها في تطبيق ويب واحد، بحيث تستخدم شعبة الإدارة المدرسية في القويعية مسارًا موحدًا لحفظ الملفات ومتابعتها."],
+      en: ["School records","The school administration team in Al-Quwaiiyah can manage and archive records through one web interface."],
+    },
+    Title: "نظام القيادة المدرسية",
+    fullStack: true,
     Description:
-      "برنامج إلكتروني يعمل على شبكة الانترنت بتقنيات الويب لأرشفة وأتمته ملفات وعمليات شعبة القيادة المدرسية بإدارة التعليم بمحافظة القويعية",
+      "برنامج إلكتروني يعمل على شبكة الإنترنت بتقنيات الويب لأرشفة وأتمتة ملفات وعمليات شعبة القيادة المدرسية بإدارة التعليم بمحافظة القويعية",
     WDate:
       "https://drive.google.com/file/d/1lMjRtqh4VC0w7pZw4Kf8qE4QgwYSry94/view?usp=sharing",
     Image: SlSystem,
@@ -158,9 +173,15 @@ const projectsData: Project[] = [
   {
     num: "03",
     id: "educational-supervisor-visits",
-    Title: "برنامج زيارات المشرفين التربويين (Full Stack Developer) ",
+    updatedAt: "2026-12-18",
+    study: {
+      ar: ["من خطة الزيارة إلى تقريرها","يُعِدّ المشرف خطته ويتابع تنفيذها، ثم يوثّق الزيارة في تقرير فني. يجمع النظام هذه المراحل لمشرفي مكتب التعليم بالرين."],
+      en: ["From planning to reporting","Supervisors at the Al-Rayn education office prepare visit plans, track implementation and document visits in technical reports."],
+    },
+    Title: "برنامج زيارات المشرفين التربويين",
+    fullStack: true,
     Description:
-      "برنامج إلكتروني يعمل على شبكة الانترنت بتقنيات الويب ، حيث يقوم البرنامج بحوسبة الخطة الإشرافية للمشرفين التربويين , واتمته التقارير الفنية للمشرفين و تقديم بيانات إحصائية تخص تطورات العملية التعليمية بصورة دورية بمكتب التعليم بمحافظة الرين",
+      "برنامج إلكتروني يعمل على شبكة الإنترنت بتقنيات الويب ، حيث يقوم البرنامج بحوسبة الخطة الإشرافية للمشرفين التربويين , واتمته التقارير الفنية للمشرفين و تقديم بيانات إحصائية تخص تطورات العملية التعليمية بصورة دورية بمكتب التعليم بمحافظة الرين",
     WDate: "https://h.mohammadh.me/",
     Image: Image2,
     Description_All:
@@ -231,9 +252,15 @@ const projectsData: Project[] = [
   {
     num: "04",
     id: "madrasati-analytics",
-    Title: "برنامج احصائيات منصة مدرستي (Full Stack Developer) ",
+    updatedAt: "2026-12-18",
+    study: {
+      ar: ["ماذا تكشف المقارنة بين التحديثات؟","تعرض المقارنة اتجاه التغيّر في التفاعل على منصة مدرستي، فيستطيع فريق المتابعة قراءة الأداء عبر فترات التعليم عن بُعد بدل الاكتفاء بقيمة آخر تحديث."],
+      en: ["Comparing updates","Successive data releases reveal how participation changed during remote learning."],
+    },
+    Title: "برنامج إحصائيات منصة مدرستي",
+    fullStack: true,
     Description:
-      'برنامج إلكتروني يعمل على شبكة الانترنت بتقنيات الويب، حيث يقوم النظام بمتابعة الأداء التعليمي والمدرسي في فترة التعليم عن بعد "فيروس كورونا، حيث يقوم بمعالجة ملفات البيانات الوزارية الخاصة بمنصة مدرستي والتي يفوق عدد سجلاتها 22000 ألف سجل عند كل تحديث ويعمل على قياس الاداء والتفاعل، والاطلاع على نسب التغيير في التفاعل عبر منصة مدرستي بإدارة التعليم بمحافظة القويعية Adaa.app',
+      "خلال التعليم عن بُعد، احتاجت إدارة التعليم بالقويعية إلى متابعة التفاعل على منصة مدرستي. طوّرت نظامًا يعالج ملفات البيانات الوزارية ويقارن مؤشرات الأداء والتفاعل بين التحديثات لتوضيح التغير في المشاركة.",
     WDate:
       "https://drive.google.com/file/d/1pYM3ruz2E1IyQmd_4-Tod6ijuKJN9r6p/view?usp=sharing",
     Image: Image1,
@@ -270,7 +297,7 @@ const projectsData: Project[] = [
     preview: "Link",
     link: "https://drive.google.com/file/d/1pYM3ruz2E1IyQmd_4-Tod6ijuKJN9r6p/view?usp=sharing",
     Description_All:
-      'برنامج إلكتروني يعمل على شبكة الانترنت بتقنيات الويب، حيث يقوم النظام بمتابعة الأداء التعليمي والمدرسي في فترة التعليم عن بعد "فيروس كورونا، حيث يقوم بمعالجة ملفات البيانات الوزارية الخاصة بمنصة مدرستي والتي يفوق عدد سجلاتها 22000 ألف سجل عند كل تحديث ويعمل على قياس الاداء والتفاعل، والاطلاع على نسب التغيير في التفاعل عبر منصة مدرستي بإدارة التعليم بمحافظة القويعية Adaa.app',
+      'برنامج إلكتروني يعمل على شبكة الإنترنت بتقنيات الويب، حيث يقوم النظام بمتابعة الأداء التعليمي والمدرسي في فترة التعليم عن بعد "فيروس كورونا، حيث يقوم بمعالجة ملفات البيانات الوزارية الخاصة بمنصة مدرستي والتي يفوق عدد سجلاتها 22000 ألف سجل عند كل تحديث ويعمل على قياس الاداء والتفاعل، والاطلاع على نسب التغيير في التفاعل عبر منصة مدرستي بإدارة التعليم بمحافظة القويعية Adaa.app',
     metaDescription:
       "نظام لتحليل بيانات منصة مدرستي ومتابعة الأداء والتفاعل التعليمي في إدارة التعليم بمحافظة القويعية.",
     delayAnimation: "400",
@@ -312,6 +339,11 @@ const projectsData: Project[] = [
   {
     num: "05",
     id: "supervisory-notes-achievement",
+    updatedAt: "2026-12-18",
+    study: {
+      ar: ["كيف تُتابع ملاحظة الزيارة؟","يتابع المشرف الملاحظة والإجراء المتخذ بشأنها إلى جانب بيانات التحصيل الدراسي، مما يتيح مراجعة ما جرى بعد الزيارة."],
+      en: ["Following up after a visit","Supervisors can review each observation alongside the response it prompted and the academic achievement data."],
+    },
     Title: "نظام متابعة الملاحظات والتحصيل الدراسي",
     Description:
       " نظام متابعة ملاحظات الزيارات الإشرافية ومتابعة التحصيل الدراسي",
@@ -383,7 +415,12 @@ const projectsData: Project[] = [
   {
     num: "06",
     id: "django-nextjs-portfolio",
-    Title: "موقعي الشخصي ومعرض الأعمال",
+    updatedAt: "2026-12-18",
+    study: {
+      ar: ["بنية المعرض","تتولى PostgreSQL تخزين البيانات، ويعالج Django منطق التطبيق، فيما تعرض مكونات React صفحات المعرض عبر Next.js."],
+      en: ["Portfolio architecture","PostgreSQL stores the data, Django handles application logic and Next.js renders the portfolio with React."],
+    },
+    Title: "معرض أعمال باستخدام Django وNext.js",
     Description: " موقع شخصي ومعرض الاعمال والمشاريع التي عملت عليها",
     WDate: "https://github.com/mhuwaimel/Django-Nextjs-Portfolio-Arabic",
     imgs: [
@@ -407,9 +444,9 @@ const projectsData: Project[] = [
     ],
     preview: "Link",
     link: "https://github.com/mhuwaimel/Django-Nextjs-Portfolio-Arabic",
-    Description_All: " موقع شخصي ومعرض الاعمال والمشاريع التي عملت عليها",
+    Description_All: "طوّرت معرضًا يربط واجهة Next.js وReact بخلفية Django وقاعدة PostgreSQL لعرض أعمالي البرمجية وخبراتي في مكان واحد.",
     metaDescription:
-      "موقع شخصي ومعرض أعمال يعرض المشاريع والخبرات التقنية لمحمد عبدالعزيز الهويمل.",
+      "معرض أعمال محمد الهويمل المبني باستخدام Django وPostgreSQL لعرض المشاريع والخبرات بواجهة Next.js.",
     keyWords: [
       "موقع شخصي",
       "portfolio",
@@ -419,7 +456,12 @@ const projectsData: Project[] = [
   {
     num: "07",
     id: "kashif-omr",
-    Title: "برنامج التصحيح الآلي “كاشف” OMR",
+    updatedAt: "2026-12-18",
+    study: {
+      ar: ["ماذا يحدث بعد تصحيح الورقة؟","يربط كاشف السؤال بالمهارة التي يقيسها، ويقارن نتائج الاختبارات ليتمكن المعلم من تحديد المهارات التي تحتاج إلى متابعة."],
+      en: ["After grading","Kashif links questions to skills and compares results across tests so teachers can identify skills that need attention."],
+    },
+    Title: "برنامج كاشف للتصحيح الآلي باستخدام OMR",
     Description:
       " حل يستخدم تقنية الرؤية الحاسوبية Computer Vision لتصحيح الآلاف من أوراق الإجابات بدقة وكفاءة عالية. لا يقتصر دور البرنامج على التصحيح فحسب، بل يمتد ليشمل تحليل نتائج الطلاب، مما يوفر رؤى قيمة حول نسب التغيير والتحسين بين الاختبارات المختلفة. كما يعمل البرنامج على ربط كل سؤال بمهارة محددة من المهارات المستهدفة لدى الطلاب، مما يسهم في تعزيز العملية التعليمية وتطويرها",
     Image: omrMain,
@@ -487,7 +529,12 @@ const projectsData: Project[] = [
   {
     num: "08",
     id: "nextjs-portfolio",
-    Title: "موقعي الشخصي ",
+    updatedAt: "2026-12-18",
+    study: {
+      ar: ["تجربة تصفّح الأعمال","يعتمد هذا الإصدار على مكونات واجهة قابلة لإعادة الاستخدام لعرض المشاريع والخبرات، مع انتقالات متحركة بين عناصر الصفحة."],
+      en: ["Browsing the work","Reusable interface components present projects and experience, with motion applied to transitions between elements."],
+    },
+    Title: "موقع شخصي باستخدام Next.js 14",
     Description: " موقع شخصي ومعرض الاعمال والمشاريع التي عملت عليها",
 
     imgs: [
@@ -514,9 +561,9 @@ const projectsData: Project[] = [
     ],
     preview: "Link",
     link: "https://github.com/mhuwaimel/my-website-nextjs",
-    Description_All: " موقع شخصي ومعرض الاعمال والمشاريع التي عملت عليها",
+    Description_All: "أنشأت هذا الإصدار من موقعي باستخدام Next.js 14 وReact. استخدمت مكونات Shadcn UI لبناء الواجهة وFramer Motion لتحريك عناصرها عند التنقل بين الأعمال.",
     metaDescription:
-      "موقع شخصي ومعرض أعمال يعرض المشاريع والخبرات التقنية لمحمد عبدالعزيز الهويمل.",
+      "موقع محمد الهويمل الشخصي باستخدام Next.js 14 وReact، مع مكونات Shadcn UI وحركات Framer Motion.",
     keyWords: [
       "موقع شخصي",
       "معرض الأعمال",
@@ -531,6 +578,11 @@ const projectsData: Project[] = [
   {
     num: "09",
     id: "sanad-education-platform",
+    updatedAt: "2026-12-18",
+    study: {
+      ar: ["كيف يتدرّب المتعلم؟","يختار المتعلم اختبارًا مثل القدرات أو STEP، ويتابع دروس الفيديو، ثم يتدرّب على أسئلة تفاعلية ويراجع تقدمه في المنصة."],
+      en: ["Learning workflow","Learners select a test such as STEP, watch lessons, practise with interactive questions and review progress."],
+    },
     Title: "منصة سند التعليمية",
     Description: "سند منصة تعليمية متكاملة وجاهزة للإنتاج للتحضير للاختبارات المعيارية. تدعم المنصة اختبار القدرات العامة، قدرات الجامعيين، التحصيلي، اختبار STEP للغة الإنجليزية، دروس فيديو منظّمة، اختبارات تفاعلية بصيغة الاختبارات الرسمية، وتتبعًا شاملًا لتقدم المستخدم.",
 

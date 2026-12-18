@@ -60,9 +60,9 @@ export default function ExperienceCard({
               >
                 {job.Start} — {job.EndJob}
               </span>
-              <h3 className="m-0 mb-[5px] font-[Cairo] text-[1.18rem] font-extrabold">
+              <h2 className="m-0 mb-[5px] font-[Cairo] text-[1.18rem] font-extrabold">
                 {job.position}
-              </h3>
+              </h2>
               <p
                 className="m-0 max-w-[60ch] text-[0.98rem] leading-[1.75]"
                 style={{ color: "var(--muted)" }}

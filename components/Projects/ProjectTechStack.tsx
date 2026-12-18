@@ -9,7 +9,7 @@ import { usePreferences } from "@/components/providers/PreferencesProvider";
 function ProjectTechStack({ project }: { project: Project }) {
   const { t } = usePreferences();
   return (
-    <ul className="flex gap-[6px]">
+    <ul className="flex flex-wrap gap-[6px]">
       {project.techStack.map((item, index) => {
         return (
           <li key={index} className="flex mb-2  dark:text-ternary-light ">
@@ -20,17 +20,19 @@ function ProjectTechStack({ project }: { project: Project }) {
           </li>
         );
       })}
-      {project.link && project.link !== "" ? (
-        <Link
-          target="_blank"
-          className="mr-4 text-left"
-          href={project.link}
-          title={t.project.projectLink}
-        >
-          <Link2 color="#000" className="text-3xl font-extrabold "></Link2>
-        </Link>
-      ) : (
-        <p></p>
+      {project.link && (
+        <li>
+          <Link
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mr-4 text-left"
+            href={project.link}
+            aria-label={t.project.projectLink}
+            title={t.project.projectLink}
+          >
+            <Link2 className="text-3xl font-extrabold" />
+          </Link>
+        </li>
       )}
     </ul>
   );

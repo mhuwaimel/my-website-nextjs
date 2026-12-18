@@ -27,7 +27,8 @@ export default async function OpenGraphImage() {
         fontFamily: "Tajawal",
       }}
     >
-      <img
+      {/* eslint-disable-next-line @next/next/no-img-element -- ImageResponse renders PNG */}
+      <img alt=""
         src={`data:image/jpeg;base64,${portrait}`}
         width="1200"
         height="630"

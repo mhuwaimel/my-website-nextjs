@@ -27,6 +27,12 @@ export const siteConfig = {
   },
 } as const;
 
+export function languageLinks(path: string, english = false) {
+  const ar = new URL(path, siteConfig.url).href;
+  const en = siteConfig.url + "/en" + (path === "/" ? "" : path);
+  return { canonical: english ? en : ar, languages: { ar, en, "x-default": ar } };
+}
+
 export function createPageMetadata(
   title: string,
   description: string,
@@ -38,7 +44,7 @@ export function createPageMetadata(
   return {
     title,
     description,
-    alternates: { canonical: path },
+    alternates: languageLinks(path),
     openGraph: {
       type: "website",
       locale: "ar_SA",
@@ -46,6 +52,7 @@ export function createPageMetadata(
       title,
       description,
       siteName: siteConfig.name,
+      images: [{ url: image, width: 1200, height: 630, alt: title }],
     },
     twitter: {
       card: "summary_large_image",

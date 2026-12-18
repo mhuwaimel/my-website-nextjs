@@ -4,7 +4,7 @@ import { createPageMetadata } from "@/config/seo";
 export const revalidate = 86_400;
 
 export const metadata = createPageMetadata(
-  "مشاريع GitHub",
+  "مشاريع مفتوحة المصدر على GitHub",
   "مستودعات ومشاريع محمد الهويمل مفتوحة المصدر وأمثلة من أعماله البرمجية.",
   "/github",
 );

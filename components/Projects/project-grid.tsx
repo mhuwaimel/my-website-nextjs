@@ -30,7 +30,7 @@ export default function ProjectsGrid() {
 
       <div className="grid grid-cols-1 gap-[26px] sm:grid-cols-2 lg:grid-cols-3">
         {projectsData.map((project, index) => (
-          <ProjectItem key={project.id ?? index} {...getLocalizedProject(project, dir)} />
+          <ProjectItem featured={index === 0} key={project.id ?? index} {...getLocalizedProject(project, dir)} />
         ))}
       </div>
     </section>

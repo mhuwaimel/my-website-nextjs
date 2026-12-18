@@ -1,4 +1,4 @@
-import "./globals.css";
+import "@/app/globals.css";
 import type { ReactNode } from "react";
 import NextTopLoader from "nextjs-toploader";
 import Script from "next/script";
@@ -9,20 +9,23 @@ import Navbar from "@/components/Shared/NavBar";
 import Footer from "@/components/Shared/Footer";
 import ScrollToTop from "@/components/Shared/ScrollToTop";
 
-import { siteConfig } from "@/config/seo";
+import { siteConfig, languageLinks } from "@/config/seo";
 import type { Metadata } from "next";
-import {
-  tajawal,
-} from "@/config/fonts";
+import { tajawal } from "@/config/fonts";
+import GoogleAnalyticsWithSuspense from "@/components/GoogleAnalytics";
 
 export const metadata: Metadata = {
   applicationName: siteConfig.name,
   metadataBase: new URL(siteConfig.url),
-  robots: { index: true, follow: true, googleBot: { index: true, follow: true } },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true },
+  },
   authors: [{ name: siteConfig.name, url: "https://github.com/mhuwaimel" }],
   title: {
     default: siteConfig.longTitle,
-    template: `${siteConfig.title} | %s`,
+    template: "%s | " + siteConfig.title,
   },
   verification: {
     google: siteConfig.verification,
@@ -30,9 +33,7 @@ export const metadata: Metadata = {
   },
   description: siteConfig.description,
   keywords: [...siteConfig.keywords],
-  alternates: {
-    canonical: "/",
-  },
+  alternates: languageLinks("/"),
   openGraph: {
     type: "website",
     locale: "ar_SA",
@@ -50,7 +51,9 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     creator: "@mohdaziz_9",
-    images: [{ url: "/api/og", width: 1200, height: 630, alt: siteConfig.name }],
+    images: [
+      { url: "/api/og", width: 1200, height: 630, alt: siteConfig.name },
+    ],
     title: siteConfig.name,
     description: siteConfig.description,
   },
@@ -65,23 +68,23 @@ export const viewport = {
 // Applied before hydration so direction + theme never flash on first paint.
 const noFlashScript = `
 (function(){try{
-  var d=localStorage.getItem('pref-dir');
   var t=localStorage.getItem('pref-theme');
   var html=document.documentElement;
-  if(d==='rtl'||d==='ltr'){html.setAttribute('dir',d);html.setAttribute('lang',d==='rtl'?'ar':'en');}
   if(t==='dark'){html.classList.add('dark');html.setAttribute('data-theme','dark');}
   else if(t==='light'){html.setAttribute('data-theme','light');}
 }catch(e){}})();
 `;
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default function SiteLayout({ children, english = false }: { children: ReactNode; english?: boolean }) {
   return (
     <html
-      dir="rtl"
-      lang="ar"
+      dir={english ? "ltr" : "rtl"}
+      lang={english ? "en" : "ar"}
       suppressHydrationWarning
       data-scroll-behavior="smooth"
     >
+      {/* App Router root document shared by both languages. */}
+      {/* eslint-disable-next-line @next/next/no-head-element */}
       <head>
         <script dangerouslySetInnerHTML={{ __html: noFlashScript }} />
         <Script
@@ -92,10 +95,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       </head>
       <body
         className={`${tajawal.className} antialiased`}
-        style={{ fontFamily: "Tajawal, Cairo, system-ui, sans-serif" }}
         suppressHydrationWarning
       >
-        <PreferencesProvider defaultDir="rtl" defaultTheme="light">
+        <PreferencesProvider defaultDir={english ? "ltr" : "rtl"} defaultTheme="light">
           <NextTopLoader
             color="#6936f5"
             height={3}
@@ -120,6 +122,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
 
           <Toaster richColors position="top-center" />
         </PreferencesProvider>
+        <GoogleAnalyticsWithSuspense
+          ga_id={process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS || ""}
+        />
       </body>
     </html>
   );

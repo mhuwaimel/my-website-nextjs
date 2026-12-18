@@ -10,7 +10,9 @@ export default function MobileMenu({
   setMobileMenu: React.Dispatch<React.SetStateAction<boolean>>;
 }) {
   const items = useNavItems();
-  const pathname = usePathname();
+  const current = usePathname();
+  const pathname = current.replace(/^\/en(?=\/|$)/, "") || "/";
+  const prefix = current === pathname ? "" : "/en";
 
   return (
     <ul
@@ -22,7 +24,7 @@ export default function MobileMenu({
         return (
           <li key={item.id}>
             <Link
-              href={item.url}
+              href={prefix && item.url === "/" ? prefix : prefix + item.url}
               onClick={() => setMobileMenu(false)}
               className="flex items-center gap-3 rounded-xl px-5 py-4 text-lg font-bold transition-colors"
               style={{

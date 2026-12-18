@@ -22,7 +22,9 @@ export default function ActiveLink({
   exact = false,
   onClick,
 }: ActiveLinkProps) {
-  const pathname = usePathname();
+  const current = usePathname();
+  const pathname = current.replace(/^\/en(?=\/|$)/, "") || "/";
+  const prefix = current === pathname ? "" : "/en";
   const isActive =
     href === "/"
       ? pathname === "/"
@@ -32,7 +34,7 @@ export default function ActiveLink({
 
   return (
     <Link
-      href={href}
+      href={prefix && href === "/" ? prefix : prefix + href}
       onClick={onClick}
       className="group relative block rounded-[10px] px-[15px] py-[9px] text-[0.95rem] font-bold transition-colors duration-200"
       style={{ color: isActive ? "var(--primary)" : "var(--muted)" }}

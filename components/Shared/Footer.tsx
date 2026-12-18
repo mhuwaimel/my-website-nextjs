@@ -12,7 +12,7 @@ const socials = [
   },
   { href: "https://github.com/mhuwaimel", label: "GitHub", Icon: Github },
   {
-    href: "http://instagram.com/mhuwaimel",
+    href: "https://www.instagram.com/mhuwaimel",
     label: "Instagram",
     Icon: Instagram,
   },
@@ -47,7 +47,7 @@ export default function Footer() {
           </Link>
           <Link
             target="_blank"
-            href="http://instagram.com/mhuwaimel"
+            href="https://www.instagram.com/mhuwaimel"
             aria-label="Instagram"
           >
             <Instagram className="text-2xl text-amber-700 hover:text-rose-900 hover:text-3xl" />

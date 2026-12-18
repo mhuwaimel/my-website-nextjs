@@ -8,11 +8,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const projectsURL: MetadataRoute.Sitemap = projectsData.map((project) => ({
     url: `${baseUrl}/projects/${project.id}`,
+    lastModified: project.updatedAt,
     changeFrequency: "monthly" as const,
     priority: 0.7,
   }));
 
-  return [
+  const pages = [
     ...staticRoutes.map((path) => ({
       url: `${baseUrl}${path}`,
       changeFrequency: "monthly" as const,
@@ -20,4 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     ...projectsURL,
   ];
+  return pages.flatMap(page => [page, {
+    ...page, url: page.url.replace(baseUrl, baseUrl + "/en"),
+  }]);
 }

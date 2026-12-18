@@ -7,11 +7,12 @@ import {
   CarouselNext,
 } from "@/components/ui/carousel";
 import CustomImage from "../CustomImage";
+import { getLocalizedProject } from "@/lib/localized-content";
 import projectsData from "@/data/projects";
 import { usePreferences } from "@/components/providers/PreferencesProvider";
 
 export default function GalleryCarousel({ projectId }: { projectId: string }) {
-  const { t } = usePreferences();
+  const { t, dir } = usePreferences();
   return (
     <div dir="ltr" className="mt-12 mb-10 sm:mb-0">
       {projectsData
@@ -27,9 +28,9 @@ export default function GalleryCarousel({ projectId }: { projectId: string }) {
                       width="1920"
                       height="1080"
                       className="object-cover w-full h-full aspect-video"
-                      alt={`${filterarray.Title}: ${t.project.galleryImage} ${idxx + 1}`}
+                      alt={`${getLocalizedProject(filterarray, dir).Title}: ${t.project.galleryImage} ${idxx + 1}`}
                       sizes="100vw"
-                      priority={idxx === 0}
+                      preload={idxx === 0}
                     />
                   </CarouselItem>
                 ))}

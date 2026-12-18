@@ -3,7 +3,7 @@ import { createPageMetadata } from "@/config/seo";
 import resumeData from "@/data/experience";
 
 export const metadata = createPageMetadata(
-  "الخبرات المهنية",
+  "خبرات البرمجة والإشراف التربوي",
   "المسيرة المهنية لمحمد الهويمل في تطوير البرمجيات والتعليم والإشراف التربوي.",
   "/experience",
 );

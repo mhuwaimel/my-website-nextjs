@@ -6,17 +6,18 @@ import { usePreferences } from "@/components/providers/PreferencesProvider";
 import CustomImage from "../CustomImage";
 
 export default function Hero() {
-  const { t } = usePreferences();
+  const { t, dir } = usePreferences();
+  const prefix = dir === "rtl" ? "" : "/en";
 
   return (
-    <section id="about" className="relative py-[70px]">
+    <section id="about" className="relative py-[70px] overflow-x-clip">
       {/* ambient motif */}
       <span
         className="star8 pointer-events-none absolute top-0"
         style={{
-          insetInlineEnd: -90,
-          width: 420,
-          height: 420,
+          insetInlineEnd: "-10%",
+          width: "min(420px, 85vw)",
+          aspectRatio: "1",
           background:
             "radial-gradient(circle at 50% 50%, var(--primary-soft), transparent 70%)",
           animation: "spinSlow 70s linear infinite",
@@ -24,7 +25,7 @@ export default function Hero() {
         aria-hidden="true"
       />
 
-      <div className="relative grid items-center gap-[54px] md:grid-cols-[1.45fr_1fr]">
+      <div className="relative grid grid-cols-1 items-center gap-[54px] md:grid-cols-[1.45fr_1fr]">
         {/* Text column */}
         <div>
           <div
@@ -40,7 +41,7 @@ export default function Hero() {
           </div>
 
           <h1
-            className="m-0 mb-2 whitespace-nowrap font-[Cairo] text-[clamp(1.55rem,3.6vw,3.25rem)] font-black leading-[1.16] tracking-[-.01em]"
+            className="m-0 mb-2 break-words font-[Cairo] text-[clamp(1.55rem,3.6vw,3.25rem)] font-black leading-[1.16] tracking-[-.01em]"
             style={{
               animation: "heroReveal .8s cubic-bezier(.2,.7,.2,1) both",
               animationDelay: ".08s",
@@ -89,7 +90,7 @@ export default function Hero() {
               <span className="text-[1.1em]">↓</span> {t.resume}
             </a>
             <Link
-              href="/projects"
+              href={prefix + "/projects"}
               className="inline-flex items-center gap-[9px] rounded-[13px] px-[26px] py-3.5 font-extrabold transition-colors"
               style={{
                 border: "1.5px solid var(--border)",
@@ -119,7 +120,7 @@ export default function Hero() {
                     style={{ background: "var(--border)" }}
                   />
                 )}
-                <Link href={s.link}>
+                <Link href={prefix + s.link}>
                   {" "}
                   <div>
                     <div
@@ -142,13 +143,7 @@ export default function Hero() {
         </div>
 
         {/* Portrait */}
-        <div
-          className="relative"
-          style={{
-            animation: "heroReveal .9s cubic-bezier(.2,.7,.2,1) both",
-            animationDelay: ".3s",
-          }}
-        >
+        <div className="relative">
           <div
             className="relative grid aspect-4/5 place-items-center overflow-hidden rounded-[22px]"
             style={{
@@ -168,7 +163,7 @@ export default function Hero() {
                   alt={t.hero.portraitAlt}
                   src="/assets/hero.jpg"
                   fill
-                  priority
+                  preload
                   sizes="(max-width: 768px) 100vw, 40vw"
                   className="object-cover transition-all duration-500 hover:scale-125"
                 />

@@ -27,7 +27,7 @@ export default function Navbar() {
       <div className="mx-auto flex h-[64px] max-w-[1180px] items-center justify-between gap-4 px-6 md:h-[74px]">
         {/* Logo */}
         <Link
-          href="/"
+          href={dir === "rtl" ? "/" : "/en"}
           className="flex items-center gap-[11px]"
           style={{ color: "var(--fg)" }}
         >
@@ -35,7 +35,7 @@ export default function Navbar() {
             <Image
               src="/assets/logo32.png"
               alt={t.aria.logo}
-              priority
+              preload
               width={32}
               height={32}
               className="aspect-auto"
@@ -97,7 +97,7 @@ export default function Navbar() {
           </button>
 
           <Link
-            href="/contact"
+            href={dir === "rtl" ? "/contact" : "/en/contact"}
             className="hidden items-center gap-2 rounded-xl px-5 py-[11px] text-[0.92rem] font-extrabold transition-transform hover:-translate-y-0.5 md:inline-flex"
             style={{
               background: "var(--primary)",
