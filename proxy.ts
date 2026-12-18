@@ -29,6 +29,7 @@ export function proxy(request: NextRequest) {
 
   const segments = url.pathname.split("/").filter(Boolean);
   const projectIndex = segments[0] === "en" ? 1 : 0;
+  let shouldServeMarkdown = false;
   if (segments[projectIndex] === "projects") {
     const legacyId = segments[projectIndex + 1];
     const slug = legacyProjectSlugs[legacyId];
@@ -39,7 +40,14 @@ export function proxy(request: NextRequest) {
     }
   }
 
-  return shouldRedirect ? NextResponse.redirect(url, 308) : NextResponse.next();
+  if (!url.pathname.startsWith("/markdown/") && request.headers.get("accept")?.includes("text/markdown")) {
+    url.pathname = `/markdown${url.pathname}`;
+    shouldServeMarkdown = true;
+  }
+
+  if (shouldRedirect) return NextResponse.redirect(url, 308);
+  if (shouldServeMarkdown) return NextResponse.rewrite(url);
+  return NextResponse.next();
 }
 
 export const config = {

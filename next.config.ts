@@ -4,6 +4,24 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
+        source: "/",
+        headers: [
+          {
+            key: "Link",
+            value: '</llms.txt>; rel="describedby"',
+          },
+        ],
+      },
+      {
+        source: "/en",
+        headers: [
+          {
+            key: "Link",
+            value: '</llms.txt>; rel="describedby"',
+          },
+        ],
+      },
+      {
         source: "/:path*",
         headers: [
           { key: "X-Content-Type-Options", value: "nosniff" },
@@ -19,17 +37,7 @@ const nextConfig: NextConfig = {
         ],
       },
     ];
-  },
-  async redirects() {
-    return [
-      {
-        source: "/:path*",
-        has: [{ type: "host", value: "www\\.mohamed\\.sa" }],
-        destination: "https://mohamed.sa/:path*",
-        permanent: true,
-      },
-    ];
-  },
+  }
 };
 
 export default nextConfig;

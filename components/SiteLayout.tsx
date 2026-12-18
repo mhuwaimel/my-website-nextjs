@@ -13,6 +13,9 @@ import { siteConfig, languageLinks } from "@/config/seo";
 import type { Metadata } from "next";
 import { tajawal } from "@/config/fonts";
 import GoogleAnalyticsWithSuspense from "@/components/GoogleAnalytics";
+import { searchEndpointMetadata } from "@/lib/agent-search";
+
+const agentSearch = searchEndpointMetadata();
 
 export const metadata: Metadata = {
   applicationName: siteConfig.name,
@@ -86,6 +89,10 @@ export default function SiteLayout({ children, english = false }: { children: Re
       {/* App Router root document shared by both languages. */}
       {/* eslint-disable-next-line @next/next/no-head-element */}
       <head>
+        <meta name="agent:instructions" content={agentSearch.instructions} />
+        <meta name="agent:endpoint" content={agentSearch.endpoint} />
+        <meta name="agent:method" content={agentSearch.method} />
+        <meta name="agent:documentation" content={agentSearch.documentation} />
         <script dangerouslySetInnerHTML={{ __html: noFlashScript }} />
         <Script
           defer
