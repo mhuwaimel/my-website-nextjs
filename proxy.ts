@@ -20,7 +20,8 @@ export function proxy(request: NextRequest) {
     .split(":")[0]
     .toLowerCase();
 
-  if (requestHost === "www.mohamed.sa") {
+  const protocol = request.headers.get("x-forwarded-proto") ?? url.protocol.slice(0, -1);
+  if (requestHost === "www.mohamed.sa" || (requestHost === "mohamed.sa" && protocol === "http")) {
     url.protocol = "https:";
     url.hostname = "mohamed.sa";
     url.port = "";
@@ -29,24 +30,23 @@ export function proxy(request: NextRequest) {
 
   const segments = url.pathname.split("/").filter(Boolean);
   const projectIndex = segments[0] === "en" ? 1 : 0;
-  let shouldServeMarkdown = false;
-  if (segments[projectIndex] === "projects") {
+  if (segments[projectIndex] === "projects" && segments.length === projectIndex + 2) {
     const legacyId = segments[projectIndex + 1];
     const slug = legacyProjectSlugs[legacyId];
-    if (slug) {
+    if (typeof slug === "string") {
       segments[projectIndex + 1] = slug;
       url.pathname = `/${segments.join("/")}`;
       shouldRedirect = true;
     }
   }
 
+  if (shouldRedirect) return NextResponse.redirect(url, 308);
+
   if (url.pathname !== "/markdown" && !url.pathname.startsWith("/markdown/") && request.headers.get("accept")?.includes("text/markdown")) {
     url.pathname = `/markdown${url.pathname}`;
-    shouldServeMarkdown = true;
+    return NextResponse.rewrite(url);
   }
 
-  if (shouldRedirect) return NextResponse.redirect(url, 308);
-  if (shouldServeMarkdown) return NextResponse.rewrite(url);
   return NextResponse.next();
 }
 

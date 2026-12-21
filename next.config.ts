@@ -3,6 +3,13 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   async headers() {
     return [
+      // Keep rendering and preview resources crawlable so bots can read noindex.
+      ...["/_next/static/:path*", "/fonts/:path*", "/api/og", "/opengraph-image(.*)"].map(
+        (source) => ({
+          source,
+          headers: [{ key: "X-Robots-Tag", value: "noindex" }],
+        }),
+      ),
       {
         source: "/",
         headers: [

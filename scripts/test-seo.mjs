@@ -8,17 +8,27 @@ const titles = new Set();
 const descriptions = new Set();
 const errors = [];
 
-async function request(path, status = 200) {
-  const response = await fetch(origin + path, { redirect: "manual" });
+async function request(path, status = 200, headers) {
+  const response = await fetch(origin + path, { redirect: "manual", headers });
   assert.equal(response.status, status, path + " returned " + response.status);
   return response;
 }
 
-const legacy = "/projects/b8927016-8f85-480f-a487-1fe185651960?ref=test";
+const legacyProjects = {
+  "b8927016-8f85-480f-a487-1fe185651960": "kashif-omr",
+  "16d754d2-62b6-43b0-bc0a-bbe931250e85": "nextjs-portfolio",
+  "ff88e45e-0b4b-48e5-a2b0-21c0a7c81f9c": "school-leadership-system",
+  "89afb0cd-ee33-46dd-83ce-642ff933590c": "educational-supervisor-visits",
+};
 for (const prefix of ["", "/en"]) {
-  const res = await request(prefix + legacy, 308);
-  const target = new URL(res.headers.get("location"), origin);
-  assert.equal(target.pathname + target.search, prefix + "/projects/kashif-omr?ref=test");
+  for (const [id, slug] of Object.entries(legacyProjects)) {
+    const path = prefix + "/projects/" + id + "?ref=test";
+    for (const accept of ["text/html", "text/markdown"]) {
+      const res = await request(path, 308, { accept });
+      const target = new URL(res.headers.get("location"), origin);
+      assert.equal(target.pathname + target.search, prefix + "/projects/" + slug + "?ref=test");
+    }
+  }
 }
 
 const xml = await (await request("/sitemap.xml")).text();
@@ -32,7 +42,14 @@ assert.ok((await (await request("/robots.txt")).text()).includes(site + "/sitema
 
 for (const path of paths) {
   try {
-    const html = await (await request(path)).text();
+    const page = await request(path);
+    assert.doesNotMatch(page.headers.get("x-robots-tag") || "", /noindex/i);
+    const html = await page.text();
+    if (path === "/") {
+      const font = html.match(/href="([^"]+\.ttf)" as="font"/)?.[1];
+      assert.ok(font);
+      assert.equal((await request(font)).headers.get("x-robots-tag"), "noindex");
+    }
     const en = path === "/en" || path.startsWith("/en/");
     const arPath = en ? path.slice(3) || "/" : path;
     const enPath = "/en" + (arPath === "/" ? "" : arPath);
@@ -42,6 +59,12 @@ for (const path of paths) {
     assert.doesNotMatch(html, /name="robots" content="[^"]*noindex/);
     const canonical = html.match(/rel="canonical" href="([^"]+)"/)?.[1];
     assert.equal(new URL(canonical).href, site + path);
+    assert.equal(html.match(/property="og:url" content="([^"]+)"/)?.[1], canonical);
+    if (path === "/projects" || path === "/en/projects") {
+      for (const project of paths.filter(p => p.startsWith(path + "/"))) {
+        assert.ok(html.includes('href="' + project + '"'), "Missing link to " + project);
+      }
+    }
     for (const [lang, route] of [["ar", arPath], ["en", enPath], ["x-default", arPath]]) {
       const url = html.match(new RegExp('hreflang="' + lang + '" href="([^"]+)"', "i"))?.[1];
       assert.equal(new URL(url).href, site + route);
@@ -64,7 +87,9 @@ for (const path of paths) {
 }
 for (const path of images) {
   try {
-    const bytes = Buffer.from(await (await request(path)).arrayBuffer());
+    const image = await request(path);
+    assert.equal(image.headers.get("x-robots-tag"), "noindex");
+    const bytes = Buffer.from(await image.arrayBuffer());
     assert.equal(bytes.subarray(0, 8).toString("hex"), "89504e470d0a1a0a");
     assert.equal(bytes.readUInt32BE(16), 1200);
     assert.equal(bytes.readUInt32BE(20), 630);
