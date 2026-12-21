@@ -45,8 +45,8 @@ const projectsData: Project[] = [
     num: "01",
     updatedAt: "2026-12-18",
     study: {
-      ar: ["كيف تُدار دورة التدريب؟","تبدأ العملية بترشيح المتدربين وتسجيلهم. وبعد تقييم البرنامج، يستطيع قسم التدريب والابتعاث إصدار الشهادات وطباعة التقارير من النظام نفسه."],
-      en: ["Training workflow","The training department can nominate and register participants, evaluate courses and issue certificates and reports."],
+      ar: ["كيف تُدار دورة التدريب؟", "تبدأ العملية بترشيح المتدربين وتسجيلهم. وبعد تقييم البرنامج، يستطيع قسم التدريب والابتعاث إصدار الشهادات وطباعة التقارير من النظام نفسه."],
+      en: ["Training workflow", "The training department can nominate and register participants, evaluate courses and issue certificates and reports."],
     },
     Title: "نظام التدريب الإلكتروني",
     fullStack: true,
@@ -60,10 +60,10 @@ const projectsData: Project[] = [
     metaDescription:
       "نظام تدريب إلكتروني لإدارة الترشيح والتسجيل والشهادات والتقارير لقسم التدريب والابتعاث في تعليم القويعية.",
     techStack: [
+      { name: "ASP.NET Forms" },
       { name: "HTML" },
       { name: "CSS" },
       { name: "Javascript" },
-      { name: "ASP.NET Forms" },
       { name: "SQL-SERVER" },
     ],
     preview: "",
@@ -112,8 +112,8 @@ const projectsData: Project[] = [
     num: "02",
     updatedAt: "2026-12-18",
     study: {
-      ar: ["كيف تُنظّم ملفات الإدارة المدرسية؟","يجمع النظام إدارة الملفات وأرشفتها في تطبيق ويب واحد، بحيث تستخدم شعبة الإدارة المدرسية في القويعية مسارًا موحدًا لحفظ الملفات ومتابعتها."],
-      en: ["School records","The school administration team in Al-Quwaiiyah can manage and archive records through one web interface."],
+      ar: ["كيف تُنظّم ملفات الإدارة المدرسية؟", "يجمع النظام إدارة الملفات وأرشفتها في تطبيق ويب واحد، بحيث تستخدم شعبة الإدارة المدرسية في القويعية مسارًا موحدًا لحفظ الملفات ومتابعتها."],
+      en: ["School records", "The school administration team in Al-Quwaiiyah can manage and archive records through one web interface."],
     },
     Title: "نظام القيادة المدرسية",
     fullStack: true,
@@ -128,10 +128,10 @@ const projectsData: Project[] = [
       "نظام إلكتروني لأرشفة ملفات وعمليات الإدارة المدرسية وأتمتة متابعتها في إدارة التعليم بمحافظة القويعية.",
 
     techStack: [
+      { name: "ASP.NET Forms" },
       { name: "HTML" },
       { name: "CSS" },
       { name: "Javascript" },
-      { name: "ASP.NET Forms" },
       { name: "SQL-SERVER" },
     ],
     preview: "",
@@ -175,8 +175,8 @@ const projectsData: Project[] = [
     id: "educational-supervisor-visits",
     updatedAt: "2026-12-18",
     study: {
-      ar: ["من خطة الزيارة إلى تقريرها","يُعِدّ المشرف خطته ويتابع تنفيذها، ثم يوثّق الزيارة في تقرير فني. يجمع النظام هذه المراحل لمشرفي مكتب التعليم بالرين."],
-      en: ["From planning to reporting","Supervisors at the Al-Rayn education office prepare visit plans, track implementation and document visits in technical reports."],
+      ar: ["من خطة الزيارة إلى تقريرها", "يُعِدّ المشرف خطته ويتابع تنفيذها، ثم يوثّق الزيارة في تقرير فني. يجمع النظام هذه المراحل لمشرفي مكتب التعليم بالرين."],
+      en: ["From planning to reporting", "Supervisors at the Al-Rayn education office prepare visit plans, track implementation and document visits in technical reports."],
     },
     Title: "برنامج زيارات المشرفين التربويين",
     fullStack: true,
@@ -190,10 +190,10 @@ const projectsData: Project[] = [
       "نظام ويب لإعداد الخطط الإشرافية والتقارير الفنية ومتابعة تنفيذها للمشرفين التربويين في محافظة الرين.",
 
     techStack: [
-      { name: "HTML" },
+      { name: "ASP.NET CORE" },
       { name: "CSS" },
       { name: "Javascript" },
-      { name: "ASP.NET CORE" },
+      { name: "HTML" },
       { name: "Bootstrap" },
       { name: "SQL-SERVER" },
     ],
@@ -254,8 +254,8 @@ const projectsData: Project[] = [
     id: "madrasati-analytics",
     updatedAt: "2026-12-18",
     study: {
-      ar: ["ماذا تكشف المقارنة بين التحديثات؟","تعرض المقارنة اتجاه التغيّر في التفاعل على منصة مدرستي، فيستطيع فريق المتابعة قراءة الأداء عبر فترات التعليم عن بُعد بدل الاكتفاء بقيمة آخر تحديث."],
-      en: ["Comparing updates","Successive data releases reveal how participation changed during remote learning."],
+      ar: ["ماذا تكشف المقارنة بين التحديثات؟", "تعرض المقارنة اتجاه التغيّر في التفاعل على منصة مدرستي، فيستطيع فريق المتابعة قراءة الأداء عبر فترات التعليم عن بُعد بدل الاكتفاء بقيمة آخر تحديث."],
+      en: ["Comparing updates", "Successive data releases reveal how participation changed during remote learning."],
     },
     Title: "برنامج إحصائيات منصة مدرستي",
     fullStack: true,
@@ -287,10 +287,10 @@ const projectsData: Project[] = [
       },
     ],
     techStack: [
-      { name: "HTML" },
+      { name: "ASP.NET MVC" },
       { name: "CSS" },
       { name: "Javascript" },
-      { name: "ASP.NET MVC" },
+      { name: "HTML" },
       { name: "Bootstrap" },
       { name: "SQL-SERVER" },
     ],
@@ -341,8 +341,8 @@ const projectsData: Project[] = [
     id: "supervisory-notes-achievement",
     updatedAt: "2026-12-18",
     study: {
-      ar: ["كيف تُتابع ملاحظة الزيارة؟","يتابع المشرف الملاحظة والإجراء المتخذ بشأنها إلى جانب بيانات التحصيل الدراسي، مما يتيح مراجعة ما جرى بعد الزيارة."],
-      en: ["Following up after a visit","Supervisors can review each observation alongside the response it prompted and the academic achievement data."],
+      ar: ["كيف تُتابع ملاحظة الزيارة؟", "يتابع المشرف الملاحظة والإجراء المتخذ بشأنها إلى جانب بيانات التحصيل الدراسي، مما يتيح مراجعة ما جرى بعد الزيارة."],
+      en: ["Following up after a visit", "Supervisors can review each observation alongside the response it prompted and the academic achievement data."],
     },
     Title: "نظام متابعة الملاحظات والتحصيل الدراسي",
     Description:
@@ -373,10 +373,9 @@ const projectsData: Project[] = [
     Image: Image3,
     delayAnimation: "500",
     techStack: [
-      { name: "HTML" },
+      { name: "REACT" },
       { name: "CSS" },
       { name: "ASP.NET CORE API" },
-      { name: "REACT" },
       { name: "SQL-SERVER" },
     ],
     preview: "Link",
@@ -417,8 +416,8 @@ const projectsData: Project[] = [
     id: "django-nextjs-portfolio",
     updatedAt: "2026-12-18",
     study: {
-      ar: ["بنية المعرض","تتولى PostgreSQL تخزين البيانات، ويعالج Django منطق التطبيق، فيما تعرض مكونات React صفحات المعرض عبر Next.js."],
-      en: ["Portfolio architecture","PostgreSQL stores the data, Django handles application logic and Next.js renders the portfolio with React."],
+      ar: ["بنية المعرض", "تتولى PostgreSQL تخزين البيانات، ويعالج Django منطق التطبيق، فيما تعرض مكونات React صفحات المعرض عبر Next.js."],
+      en: ["Portfolio architecture", "PostgreSQL stores the data, Django handles application logic and Next.js renders the portfolio with React."],
     },
     Title: "معرض أعمال باستخدام Django وNext.js",
     Description: " موقع شخصي ومعرض الاعمال والمشاريع التي عملت عليها",
@@ -436,10 +435,10 @@ const projectsData: Project[] = [
     Image: portofolio,
     delayAnimation: "500",
     techStack: [
+      { name: "Nextjs" },
       { name: "PostgreSQL" },
       { name: "Django Python" },
       { name: "React " },
-      { name: "Nextjs" },
       { name: "framer-motion" },
     ],
     preview: "Link",
@@ -458,8 +457,8 @@ const projectsData: Project[] = [
     id: "kashif-omr",
     updatedAt: "2026-12-18",
     study: {
-      ar: ["ماذا يحدث بعد تصحيح الورقة؟","يربط كاشف السؤال بالمهارة التي يقيسها، ويقارن نتائج الاختبارات ليتمكن المعلم من تحديد المهارات التي تحتاج إلى متابعة."],
-      en: ["After grading","Kashif links questions to skills and compares results across tests so teachers can identify skills that need attention."],
+      ar: ["ماذا يحدث بعد تصحيح الورقة؟", "يربط كاشف السؤال بالمهارة التي يقيسها، ويقارن نتائج الاختبارات ليتمكن المعلم من تحديد المهارات التي تحتاج إلى متابعة."],
+      en: ["After grading", "Kashif links questions to skills and compares results across tests so teachers can identify skills that need attention."],
     },
     Title: "برنامج كاشف للتصحيح الآلي باستخدام OMR",
     Description:
@@ -531,8 +530,8 @@ const projectsData: Project[] = [
     id: "nextjs-portfolio",
     updatedAt: "2026-12-18",
     study: {
-      ar: ["تجربة تصفّح الأعمال","يعتمد هذا الإصدار على مكونات واجهة قابلة لإعادة الاستخدام لعرض المشاريع والخبرات، مع انتقالات متحركة بين عناصر الصفحة."],
-      en: ["Browsing the work","Reusable interface components present projects and experience, with motion applied to transitions between elements."],
+      ar: ["تجربة تصفّح الأعمال", "يعتمد هذا الإصدار على مكونات واجهة قابلة لإعادة الاستخدام لعرض المشاريع والخبرات، مع انتقالات متحركة بين عناصر الصفحة."],
+      en: ["Browsing the work", "Reusable interface components present projects and experience, with motion applied to transitions between elements."],
     },
     Title: "موقع شخصي باستخدام Next.js 14",
     Description: " موقع شخصي ومعرض الاعمال والمشاريع التي عملت عليها",
@@ -554,8 +553,8 @@ const projectsData: Project[] = [
     Image: myWebSite,
     delayAnimation: "500",
     techStack: [
-      { name: "React " },
-      { name: "Nextjs 14" },
+      { name: "Nextjs" },
+      { name: "React" },
       { name: "Shadcn ui" },
       { name: "framer-motion" },
     ],
@@ -580,8 +579,8 @@ const projectsData: Project[] = [
     id: "sanad-education-platform",
     updatedAt: "2026-12-18",
     study: {
-      ar: ["كيف يتدرّب المتعلم؟","يختار المتعلم اختبارًا مثل القدرات أو STEP، ويتابع دروس الفيديو، ثم يتدرّب على أسئلة تفاعلية ويراجع تقدمه في المنصة."],
-      en: ["Learning workflow","Learners select a test such as STEP, watch lessons, practise with interactive questions and review progress."],
+      ar: ["كيف يتدرّب المتعلم؟", "يختار المتعلم اختبارًا مثل القدرات أو STEP، ويتابع دروس الفيديو، ثم يتدرّب على أسئلة تفاعلية ويراجع تقدمه في المنصة."],
+      en: ["Learning workflow", "Learners select a test such as STEP, watch lessons, practise with interactive questions and review progress."],
     },
     Title: "منصة سند التعليمية",
     Description: "سند منصة تعليمية متكاملة وجاهزة للإنتاج للتحضير للاختبارات المعيارية. تدعم المنصة اختبار القدرات العامة، قدرات الجامعيين، التحصيلي، اختبار STEP للغة الإنجليزية، دروس فيديو منظّمة، اختبارات تفاعلية بصيغة الاختبارات الرسمية، وتتبعًا شاملًا لتقدم المستخدم.",
@@ -609,7 +608,9 @@ const projectsData: Project[] = [
     techStack: [
       { name: "Nextjs 16" },
       { name: "React" },
-      { name: "PostgreSQL" }
+      { name: "PostgreSQL" },
+      { name: "TypeScript" },
+      { name: "Prisma" },
     ],
     preview: "Link",
     link: "https://sanad.study",
