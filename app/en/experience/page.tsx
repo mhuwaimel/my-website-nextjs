@@ -1,5 +1,7 @@
+import PageSchema from "@/components/PageSchema";
 import { englishMetadata } from "@/app/en/metadata";
-import PageContent from "@/app/(ar)/experience/page";
+import ExperienceCard from "@/components/Experience/ExperienceCard";
+import resumeData from "@/data/experience";
 
 export const metadata = englishMetadata(
   "Professional Experience",
@@ -8,5 +10,10 @@ export const metadata = englishMetadata(
 );
 
 export default function Page() {
-  return <PageContent />;
+  return (
+    <>
+      <PageSchema page="experience" english />
+      <ExperienceCard resumeData={resumeData} english />
+    </>
+  );
 }

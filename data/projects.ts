@@ -13,6 +13,7 @@ import { v4 as uuidv4 } from "uuid";
 export interface ProjectImage {
   id: string;
   img: string;
+  alt: { ar: string; en: string };
 }
 
 export interface ProjectTech {
@@ -22,6 +23,7 @@ export interface ProjectTech {
 export interface Project {
   id: string;
   num: string;
+  relatedId: string;
   Title: string;
   fullStack?: boolean;
   updatedAt: string;
@@ -42,21 +44,20 @@ export interface Project {
 const projectsData: Project[] = [
   {
     id: "e-training-management-system",
+    relatedId: "sanad-education-platform",
     num: "01",
-    updatedAt: "2026-12-18",
+    updatedAt: "2026-12-21",
     study: {
-      ar: ["كيف تُدار دورة التدريب؟", "تبدأ العملية بترشيح المتدربين وتسجيلهم. وبعد تقييم البرنامج، يستطيع قسم التدريب والابتعاث إصدار الشهادات وطباعة التقارير من النظام نفسه."],
-      en: ["Training workflow", "The training department can nominate and register participants, evaluate courses and issue certificates and reports."],
+      ar: ["كيف يراجع المنسق حصيلة دورة؟","توضح لوحة التدريب أعداد المشاركين والبرامج. ويمكن للمنسق الرجوع إلى تسجيلات الدورة وطباعة تقريرها أو إصدار شهادة لمتدرب."],
+      en: ["What can a coordinator check before issuing a certificate?","The registration list identifies each trainee. Attendance records show who took part, while evaluation reports capture feedback about the course itself."],
     },
     Title: "نظام التدريب الإلكتروني",
     fullStack: true,
-    Description:
-      " برنامج  إلكتروني يعمل على شبكة الإنترنت بتقنيات الويب يقوم بحوسبة وأتمتة العمليات المرتبطة  بالتدريب في قسم التدريب والابتعاث – إدارة التعليم بمحافظة القويعية. ( الترشيح في البرامج التدريبية - التسجيل - تقييم البرنامج - طباعة الشهادات - طباعة التقارير المختلفة.....)  \r\n",
+    Description: "تسجيل المتدربين ومتابعة الحضور وإصدار الشهادات في إدارة تعليم القويعية.",
     WDate:
       "https://drive.google.com/file/d/1ZQYK2VaLOc5tJKzmZjn3d2CLqgxcmkVw/view?usp=sharing",
     Image: Trainingsystem,
-    Description_All:
-      "برنامج إلكتروني يعمل على شبكة الإنترنت باستخدام تقنيات الويب الحديثة. يهدف البرنامج إلى حوسبة وأتمتة العمليات المرتبطة بالتدريب في قسم التدريب والابتعاث بإدارة التعليم بمحافظة القويعية. يوفر البرنامج مجموعة من الوظائف الأساسية التي تسهل عملية الترشيح والتسجيل في البرامج التدريبية، تقييم البرامج، وطباعة الشهادات والتقارير المختلفة",
+    Description_All: "في قسم التدريب والابتعاث بالقويعية، تبدأ كل دورة بقائمة مرشحين. يربط التطبيق أسماء المسجلين بحضورهم وتقييمهم للدورة، ويتيح للفريق طباعة الشهادات والتقارير.",
     metaDescription:
       "نظام تدريب إلكتروني لإدارة الترشيح والتسجيل والشهادات والتقارير لقسم التدريب والابتعاث في تعليم القويعية.",
     techStack: [
@@ -71,9 +72,9 @@ const projectsData: Project[] = [
     imgs: [
       {
         id: uuidv4(),
-        img: "/Images/projects/SystemDashBoard.jpg",
+        img: "/Images/projects/SystemDashBoard.jpg", alt: { ar: "لوحة التدريب والابتعاث وأعداد المشاركين والبرامج", en: "Training dashboard with participant and programme totals" },
       },
-      { id: uuidv4(), img: "/Images/projects/systemLogin.jpg" },
+      { id: uuidv4(), img: "/Images/projects/systemLogin.jpg", alt: { ar: "حقول تسجيل الدخول إلى نظام التدريب", en: "Sign-in fields for the training portal" }, },
     ],
     delayAnimation: "0",
     keyWords: [
@@ -109,21 +110,20 @@ const projectsData: Project[] = [
 
   {
     id: "school-leadership-system",
+    relatedId: "educational-supervisor-visits",
     num: "02",
-    updatedAt: "2026-12-18",
+    updatedAt: "2026-12-21",
     study: {
-      ar: ["كيف تُنظّم ملفات الإدارة المدرسية؟", "يجمع النظام إدارة الملفات وأرشفتها في تطبيق ويب واحد، بحيث تستخدم شعبة الإدارة المدرسية في القويعية مسارًا موحدًا لحفظ الملفات ومتابعتها."],
-      en: ["School records", "The school administration team in Al-Quwaiiyah can manage and archive records through one web interface."],
+      ar: ["ما الذي توثقه شهادة الشكر؟","منحني قسم الإشراف التربوي بإدارة تعليم القويعية شهادة تقدير لتصميم وبرمجة أداة ترسل مشاهد الحضور والشهادات إلكترونيًا وتتيح طباعتها للقيادة المدرسية."],
+      en: ["What does the certificate document?","The Educational Supervision Department issued this signed letter of appreciation for a specific assignment. I designed and programmed a utility for school leaders to send attendance confirmations and certificates electronically and produce printed copies."],
     },
     Title: "نظام القيادة المدرسية",
     fullStack: true,
-    Description:
-      "برنامج إلكتروني يعمل على شبكة الإنترنت بتقنيات الويب لأرشفة وأتمتة ملفات وعمليات شعبة القيادة المدرسية بإدارة التعليم بمحافظة القويعية",
+    Description: "أرشفة ملفات شعبة القيادة المدرسية وتنظيم أعمالها في القويعية.",
     WDate:
       "https://drive.google.com/file/d/1lMjRtqh4VC0w7pZw4Kf8qE4QgwYSry94/view?usp=sharing",
     Image: SlSystem,
-    Description_All:
-      "نظام إدارة وأرشفة ملفات الإدارة المدرسية هو برنامج إلكتروني متكامل يعمل على شبكة الإنترنت باستخدام أحدث تقنيات الويب. يهدف البرنامج إلى حوسبة وأتمتة جميع العمليات المرتبطة بإدارة وأرشفة الملفات في شعبة الإدارة المدرسية بإدارة التعليم بمحافظة القويعية.  ",
+    Description_All: "طوّرت تطبيقًا لأرشفة ملفات شعبة القيادة المدرسية بإدارة تعليم القويعية. يجمع أعمال الحفظ والمتابعة في واجهة واحدة يستخدمها فريق الشعبة عند مراجعة سجلات المدارس.",
     metaDescription:
       "نظام إلكتروني لأرشفة ملفات وعمليات الإدارة المدرسية وأتمتة متابعتها في إدارة التعليم بمحافظة القويعية.",
 
@@ -139,7 +139,7 @@ const projectsData: Project[] = [
     imgs: [
       {
         id: uuidv4(),
-        img: "/Images/projects/Ls.jpg",
+        img: "/Images/projects/Ls.jpg", alt: { ar: "شهادة شكر عن برمجة إرسال مشاهد الحضور والشهادات وطباعتها", en: "Letter recognising the tool for sending and printing attendance confirmations" },
       },
     ],
     delayAnimation: "100",
@@ -173,19 +173,18 @@ const projectsData: Project[] = [
   {
     num: "03",
     id: "educational-supervisor-visits",
-    updatedAt: "2026-12-18",
+    relatedId: "supervisory-notes-achievement",
+    updatedAt: "2026-12-21",
     study: {
-      ar: ["من خطة الزيارة إلى تقريرها", "يُعِدّ المشرف خطته ويتابع تنفيذها، ثم يوثّق الزيارة في تقرير فني. يجمع النظام هذه المراحل لمشرفي مكتب التعليم بالرين."],
-      en: ["From planning to reporting", "Supervisors at the Al-Rayn education office prepare visit plans, track implementation and document visits in technical reports."],
+      ar: ["كيف تُقرأ تغطية المدارس؟","تعرض البطاقات عدد الزيارات لكل مدرسة. ينتقل المشرف من مقارنة تلك الأعداد إلى مراجعة تفاصيل زيارة محددة في السجل وتحرير بياناتها."],
+      en: ["How can a supervisor compare coverage?","Each campus has a counter. Uneven counts flag destinations worth checking before scheduling the next round. Opening the register reveals which appointments contributed to each figure. These numbers describe frequency, not the quality of supervision."],
     },
     Title: "برنامج زيارات المشرفين التربويين",
     fullStack: true,
-    Description:
-      "برنامج إلكتروني يعمل على شبكة الإنترنت بتقنيات الويب ، حيث يقوم البرنامج بحوسبة الخطة الإشرافية للمشرفين التربويين , واتمته التقارير الفنية للمشرفين و تقديم بيانات إحصائية تخص تطورات العملية التعليمية بصورة دورية بمكتب التعليم بمحافظة الرين",
+    Description: "تخطيط زيارات المشرفين وتوثيقها بحسب المدرسة في مكتب تعليم الرين.",
     WDate: "https://h.mohammadh.me/",
     Image: Image2,
-    Description_All:
-      "نظام إدارة الخطة الإشرافية والتقارير الفنية هو برنامج إلكتروني متكامل يعمل على شبكة الإنترنت باستخدام أحدث تقنيات الويب. يهدف البرنامج إلى حوسبة وأتمتة جميع العمليات المرتبطة بإعداد وتنفيذ الخطة الإشرافية للمشرفين التربويين، بالإضافة إلى أتمتة إعداد التقارير الفنية بمكتب التعليم بمحافظة الرين.",
+    Description_All: "يعدّ المشرف التربوي في مكتب تعليم الرين خطة زياراته، ويتابع تنفيذها ثم يكتب التقرير الفني لكل زيارة. يربط سجل الزيارات هذه الخطوات بملف المدرسة المعنية.",
     metaDescription:
       "نظام ويب لإعداد الخطط الإشرافية والتقارير الفنية ومتابعة تنفيذها للمشرفين التربويين في محافظة الرين.",
 
@@ -203,19 +202,19 @@ const projectsData: Project[] = [
     imgs: [
       {
         id: uuidv4(),
-        img: "/Images/projects/SeoresDashBoard.png",
+        img: "/Images/projects/SeoresDashBoard.png", alt: { ar: "جدول الزيارات في لوحة الإشراف التربوي", en: "Visit records in the supervision dashboard" },
       },
       {
         id: uuidv4(),
-        img: "/Images/projects/visitBySchool.png",
+        img: "/Images/projects/visitBySchool.png", alt: { ar: "بطاقات تعرض أعداد الزيارات حسب المدرسة", en: "Visit totals grouped by school" },
       },
       {
         id: uuidv4(),
-        img: "/Images/projects/Evisit1.png",
+        img: "/Images/projects/Evisit1.png", alt: { ar: "سجل الزيارات مع خيارات العرض والتعديل", en: "Visit log with viewing and editing controls" },
       },
       {
         id: uuidv4(),
-        img: "/Images/projects/schoolprofile1.png",
+        img: "/Images/projects/schoolprofile1.png", alt: { ar: "نافذة بيانات المدرسة داخل ملفها", en: "School details dialog over the school profile" },
       },
     ],
     keyWords: [
@@ -252,38 +251,38 @@ const projectsData: Project[] = [
   {
     num: "04",
     id: "madrasati-analytics",
-    updatedAt: "2026-12-18",
+    relatedId: "kashif-omr",
+    updatedAt: "2026-12-21",
     study: {
-      ar: ["ماذا تكشف المقارنة بين التحديثات؟", "تعرض المقارنة اتجاه التغيّر في التفاعل على منصة مدرستي، فيستطيع فريق المتابعة قراءة الأداء عبر فترات التعليم عن بُعد بدل الاكتفاء بقيمة آخر تحديث."],
-      en: ["Comparing updates", "Successive data releases reveal how participation changed during remote learning."],
+      ar: ["ماذا تكشف المقارنة بين التحديثات؟","يبين العداد نسبة التفاعل الحالية. وعند مقارنة التحديثات يمكن معرفة اتجاه التغيّر، بينما يساعد مخطط التشتت على ملاحظة القيم المتباعدة."],
+      en: ["Why retain successive releases?","A single percentage describes one snapshot. Comparing snapshots reveals whether engagement rose or fell, while the spread of points highlights variation within a period."],
     },
     Title: "برنامج إحصائيات منصة مدرستي",
     fullStack: true,
-    Description:
-      "خلال التعليم عن بُعد، احتاجت إدارة التعليم بالقويعية إلى متابعة التفاعل على منصة مدرستي. طوّرت نظامًا يعالج ملفات البيانات الوزارية ويقارن مؤشرات الأداء والتفاعل بين التحديثات لتوضيح التغير في المشاركة.",
+    Description: "معالجة أكثر من 22 ألف سجل في كل تحديث لمتابعة التفاعل على منصة مدرستي بالقويعية.",
     WDate:
       "https://drive.google.com/file/d/1pYM3ruz2E1IyQmd_4-Tod6ijuKJN9r6p/view?usp=sharing",
     Image: Image1,
     imgs: [
       {
         id: uuidv4(),
-        img: "/Images/projects/AdaaLogin.png",
+        img: "/Images/projects/AdaaLogin.png", alt: { ar: "صفحة الدخول إلى نظام متابعة الأداء التعليمي", en: "Sign-in screen for the educational performance portal" },
       },
       {
         id: uuidv4(),
-        img: "/Images/projects/AdaaExplorer.png",
+        img: "/Images/projects/AdaaExplorer.png", alt: { ar: "نموذج الدخول مع رمز التحقق", en: "Login form with a verification code" },
       },
       {
         id: uuidv4(),
-        img: "/Images/projects/AdaaExplorer2.png",
+        img: "/Images/projects/AdaaExplorer2.png", alt: { ar: "بطاقات تعرض مؤشرات التفاعل للمستخدمين", en: "User cards with engagement indicators" },
       },
       {
         id: uuidv4(),
-        img: "/Images/projects/adaaDashBoard1.png",
+        img: "/Images/projects/adaaDashBoard1.png", alt: { ar: "نسب التفاعل معروضة في عدادات نصف دائرية", en: "Participation percentages on semicircular gauges" },
       },
       {
         id: uuidv4(),
-        img: "/Images/projects/adaaDashBoard2.png",
+        img: "/Images/projects/adaaDashBoard2.png", alt: { ar: "مخطط تشتت لمقارنة مؤشرات الأداء", en: "Scatter plot comparing performance indicators" },
       },
     ],
     techStack: [
@@ -296,8 +295,7 @@ const projectsData: Project[] = [
     ],
     preview: "Link",
     link: "https://drive.google.com/file/d/1pYM3ruz2E1IyQmd_4-Tod6ijuKJN9r6p/view?usp=sharing",
-    Description_All:
-      'برنامج إلكتروني يعمل على شبكة الإنترنت بتقنيات الويب، حيث يقوم النظام بمتابعة الأداء التعليمي والمدرسي في فترة التعليم عن بعد "فيروس كورونا، حيث يقوم بمعالجة ملفات البيانات الوزارية الخاصة بمنصة مدرستي والتي يفوق عدد سجلاتها 22000 ألف سجل عند كل تحديث ويعمل على قياس الاداء والتفاعل، والاطلاع على نسب التغيير في التفاعل عبر منصة مدرستي بإدارة التعليم بمحافظة القويعية Adaa.app',
+    Description_All: "خلال التعليم عن بُعد، عالجت ملفات وزارة التعليم الخاصة بمنصة مدرستي في القويعية. يضم كل تحديث أكثر من 22 ألف سجل تُستخدم لحساب نسب التفاعل ومقارنة الأداء بين الفترات.",
     metaDescription:
       "نظام لتحليل بيانات منصة مدرستي ومتابعة الأداء والتفاعل التعليمي في إدارة التعليم بمحافظة القويعية.",
     delayAnimation: "400",
@@ -339,35 +337,35 @@ const projectsData: Project[] = [
   {
     num: "05",
     id: "supervisory-notes-achievement",
-    updatedAt: "2026-12-18",
+    relatedId: "educational-supervisor-visits",
+    updatedAt: "2026-12-21",
     study: {
-      ar: ["كيف تُتابع ملاحظة الزيارة؟", "يتابع المشرف الملاحظة والإجراء المتخذ بشأنها إلى جانب بيانات التحصيل الدراسي، مما يتيح مراجعة ما جرى بعد الزيارة."],
-      en: ["Following up after a visit", "Supervisors can review each observation alongside the response it prompted and the academic achievement data."],
+      ar: ["كيف يراجع المشرف الإجراءات؟","يستعرض المشرف توزيع الملاحظات في الرسم الدائري، ويفتح بطاقات المهام لمراجعة الاستجابة لكل ملاحظة. وتتيح واجهة الهاتف الاطلاع على ملخص المتابعة أثناء التنقل."],
+      en: ["How are individual actions reviewed?","The ring chart summarises the distribution of observations. Task cards describe individual responses, and the mobile layout keeps a concise overview available away from a desk."],
     },
     Title: "نظام متابعة الملاحظات والتحصيل الدراسي",
-    Description:
-      " نظام متابعة ملاحظات الزيارات الإشرافية ومتابعة التحصيل الدراسي",
+    Description: "متابعة الإجراءات الناتجة عن الزيارات الإشرافية إلى جانب مؤشرات التحصيل الدراسي.",
     WDate: "2222",
     imgs: [
       {
         id: uuidv4(),
-        img: "/Images/projects/dashboardacachievement1.png",
+        img: "/Images/projects/dashboardacachievement1.png", alt: { ar: "ملخص ملاحظات الزيارات والإجراءات في لوحة المتابعة", en: "Dashboard summarising recorded observations and responses" },
       },
       {
         id: uuidv4(),
-        img: "/Images/projects/dashboardacachievement2.png",
+        img: "/Images/projects/dashboardacachievement2.png", alt: { ar: "مخطط خطي لمقارنة المؤشرات خلال الفترة الدراسية", en: "Line chart comparing trends across the school term" },
       },
       {
         id: uuidv4(),
-        img: "/Images/projects/dashboardacachievement3.png",
+        img: "/Images/projects/dashboardacachievement3.png", alt: { ar: "توزيع الملاحظات في رسم دائري وأعمدة للمقارنة", en: "Observation breakdown in a ring chart and grouped bars" },
       },
       {
         id: uuidv4(),
-        img: "/Images/projects/dashboardmobile.png",
+        img: "/Images/projects/dashboardmobile.png", alt: { ar: "بطاقات المتابعة في شاشة الهاتف", en: "Follow-up cards in the mobile layout" },
       },
       {
         id: uuidv4(),
-        img: "/Images/projects/taks1.png",
+        img: "/Images/projects/taks1.png", alt: { ar: "قائمة المهام وبطاقات الإجراءات", en: "Task list with action cards" },
       },
     ],
     Image: Image3,
@@ -380,8 +378,7 @@ const projectsData: Project[] = [
     ],
     preview: "Link",
     link: "",
-    Description_All:
-      "نظام متابعة ملاحظات الزيارات الإشرافية هو برنامج إلكتروني متكامل يعمل على شبكة الإنترنت باستخدام أحدث تقنيات الويب. يهدف البرنامج إلى حوسبة وأتمتة جميع العمليات المرتبطة بمتابعة ملاحظات الزيارات الإشرافية للمشرفين التربويين، بالإضافة إلى متابعة الإجراءات الخاصة المتخذة بناءً على تلك الملاحظات. ",
+    Description_All: "بعد تسجيل ملاحظة إشرافية، يحتاج المشرف إلى معرفة الإجراء المتخذ بشأنها. تجمع لوحة المتابعة الملاحظات والمهام المرتبطة بها، وتعرض مؤشرات التحصيل الدراسي في رسوم بيانية.",
     metaDescription:
       "نظام إلكتروني لمتابعة ملاحظات الزيارات الإشرافية والإجراءات المرتبطة بها والتحصيل الدراسي.",
     keyWords: [
@@ -414,22 +411,23 @@ const projectsData: Project[] = [
   {
     num: "06",
     id: "django-nextjs-portfolio",
-    updatedAt: "2026-12-18",
+    relatedId: "nextjs-portfolio",
+    updatedAt: "2026-12-21",
     study: {
-      ar: ["بنية المعرض", "تتولى PostgreSQL تخزين البيانات، ويعالج Django منطق التطبيق، فيما تعرض مكونات React صفحات المعرض عبر Next.js."],
-      en: ["Portfolio architecture", "PostgreSQL stores the data, Django handles application logic and Next.js renders the portfolio with React."],
+      ar: ["كيف يتنقل الزائر بين الأعمال؟","تظهر النبذة الشخصية بجانب شريط رأسي للتنقل. وفي المعرض الداكن تحمل كل بطاقة صورة من المشروع، فيستطيع الزائر تصفح الأعمال بصريًا."],
+      en: ["How is the gallery organised?","A vertical menu sits beside the introductory portrait. In the gallery, each tile pairs a screenshot with its own caption, helping visitors recognise an application visually before reading about it."],
     },
     Title: "معرض أعمال باستخدام Django وNext.js",
-    Description: " موقع شخصي ومعرض الاعمال والمشاريع التي عملت عليها",
+    Description: "معرض يربط واجهة React وNext.js بخادم Django وقاعدة PostgreSQL.",
     WDate: "https://github.com/mhuwaimel/Django-Nextjs-Portfolio-Arabic",
     imgs: [
       {
         id: uuidv4(),
-        img: "/Images/projects/reactportofolio.png",
+        img: "/Images/projects/reactportofolio.png", alt: { ar: "الواجهة الشخصية مع الصورة وشريط التنقل الجانبي", en: "Profile introduction with portrait and vertical navigation" },
       },
       {
         id: uuidv4(),
-        img: "/Images/projects/reactportofolio1.png",
+        img: "/Images/projects/reactportofolio1.png", alt: { ar: "بطاقات الأعمال في المظهر الداكن", en: "Project thumbnails in the dark gallery" },
       },
     ],
     Image: portofolio,
@@ -443,7 +441,7 @@ const projectsData: Project[] = [
     ],
     preview: "Link",
     link: "https://github.com/mhuwaimel/Django-Nextjs-Portfolio-Arabic",
-    Description_All: "طوّرت معرضًا يربط واجهة Next.js وReact بخلفية Django وقاعدة PostgreSQL لعرض أعمالي البرمجية وخبراتي في مكان واحد.",
+    Description_All: "فصلت تخزين بيانات الأعمال ومعالجتها عن طريقة عرضها. تتولى PostgreSQL حفظ السجلات، ويعالج Django منطق التطبيق، بينما تعرض واجهة Next.js نبذتي وبطاقات الأعمال.",
     metaDescription:
       "معرض أعمال محمد الهويمل المبني باستخدام Django وPostgreSQL لعرض المشاريع والخبرات بواجهة Next.js.",
     keyWords: [
@@ -455,27 +453,27 @@ const projectsData: Project[] = [
   {
     num: "07",
     id: "kashif-omr",
-    updatedAt: "2026-12-18",
+    relatedId: "madrasati-analytics",
+    updatedAt: "2026-12-21",
     study: {
-      ar: ["ماذا يحدث بعد تصحيح الورقة؟", "يربط كاشف السؤال بالمهارة التي يقيسها، ويقارن نتائج الاختبارات ليتمكن المعلم من تحديد المهارات التي تحتاج إلى متابعة."],
-      en: ["After grading", "Kashif links questions to skills and compares results across tests so teachers can identify skills that need attention."],
+      ar: ["ماذا يحدث بعد تصحيح الورقة؟","يربط كاشف السؤال بالمهارة التي يقيسها. وعند مقارنة الاختبارات يستطيع المعلم تحديد المهارات التي تحتاج إلى متابعة لدى طلابه."],
+      en: ["What can teachers learn beyond a total score?","Linking questions to skills helps teachers identify where pupils need more practice and compare performance on those skills across different exams."],
     },
     Title: "برنامج كاشف للتصحيح الآلي باستخدام OMR",
-    Description:
-      " حل يستخدم تقنية الرؤية الحاسوبية Computer Vision لتصحيح الآلاف من أوراق الإجابات بدقة وكفاءة عالية. لا يقتصر دور البرنامج على التصحيح فحسب، بل يمتد ليشمل تحليل نتائج الطلاب، مما يوفر رؤى قيمة حول نسب التغيير والتحسين بين الاختبارات المختلفة. كما يعمل البرنامج على ربط كل سؤال بمهارة محددة من المهارات المستهدفة لدى الطلاب، مما يسهم في تعزيز العملية التعليمية وتطويرها",
+    Description: "تصحيح أوراق الإجابة بالرؤية الحاسوبية وربط نتائج الطلاب بالمهارات المستهدفة.",
     Image: omrMain,
     imgs: [
       {
         id: uuidv4(),
-        img: "/Images/projects/omr1.jpg",
+        img: "/Images/projects/omr1.jpg", alt: { ar: "محرر الشفرة بجانب نموذج الإجابات وعلامات الرصد", en: "Source editor beside a marked answer sheet" },
       },
       {
         id: uuidv4(),
-        img: "/Images/projects/omr2.jpg",
+        img: "/Images/projects/omr2.jpg", alt: { ar: "دوائر الاختيارات التي حددها كاشف على ورقة الإجابة", en: "Detected answer bubbles highlighted on the scanned sheet" },
       },
       {
         id: uuidv4(),
-        img: "/Images/projects/omr3.png",
+        img: "/Images/projects/omr3.png", alt: { ar: "ملخص نتائج الاختبار وجدول الدرجات", en: "Exam summary and score table" },
       },
     ],
 
@@ -488,8 +486,7 @@ const projectsData: Project[] = [
       { name: "pandas" },
     ],
     preview: "Link",
-    Description_All:
-      " حل يستخدم تقنية الرؤية الحاسوبية Computer Vision لتصحيح الآلاف من أوراق الإجابات بدقة وكفاءة عالية. لا يقتصر دور البرنامج على التصحيح فحسب، بل يمتد ليشمل تحليل نتائج الطلاب، مما يوفر رؤى قيمة حول نسب التغيير والتحسين بين الاختبارات المختلفة. كما يعمل البرنامج على ربط كل سؤال بمهارة محددة من المهارات المستهدفة لدى الطلاب، مما يسهم في تعزيز العملية التعليمية وتطويرها",
+    Description_All: "يستخدم كاشف الرؤية الحاسوبية للتعرف على الدوائر المظللة في ورقة الإجابة. تعرض اللقطات مواضع الاختيارات المرصودة ثم جدول الدرجات، ما يوضح انتقال البيانات من الورقة إلى النتيجة.",
     metaDescription:
       "حل يعتمد الرؤية الحاسوبية لتصحيح أوراق الإجابات وتحليل النتائج وربط الأسئلة بالمهارات المستهدفة.",
     link: "https://kashif-a.vercel.app/",
@@ -528,26 +525,27 @@ const projectsData: Project[] = [
   {
     num: "08",
     id: "nextjs-portfolio",
-    updatedAt: "2026-12-18",
+    relatedId: "django-nextjs-portfolio",
+    updatedAt: "2026-12-21",
     study: {
-      ar: ["تجربة تصفّح الأعمال", "يعتمد هذا الإصدار على مكونات واجهة قابلة لإعادة الاستخدام لعرض المشاريع والخبرات، مع انتقالات متحركة بين عناصر الصفحة."],
-      en: ["Browsing the work", "Reusable interface components present projects and experience, with motion applied to transitions between elements."],
+      ar: ["ماذا تعني نتيجة الأداء في المعرض؟","تضم اللقطات تقرير قياس للصفحة وقت تطوير هذا الإصدار. يخص الرقم الظاهر تلك النسخة وظروف اختبارها، ويحتاج الموقع الحالي إلى قياس مستقل."],
+      en: ["Which version does the performance capture cover?","The audit screenshot belongs to that earlier build. Its score reflects a particular run, device and page configuration. Measuring the current release requires a fresh test."],
     },
     Title: "موقع شخصي باستخدام Next.js 14",
-    Description: " موقع شخصي ومعرض الاعمال والمشاريع التي عملت عليها",
+    Description: "واجهة شخصية بُنيت بإصدار Next.js 14 ومكونات Shadcn UI وحركات Framer Motion.",
 
     imgs: [
       {
         id: uuidv4(),
-        img: "/Images/projects/image.png",
+        img: "/Images/projects/image.png", alt: { ar: "النبذة المهنية والصورة في الصفحة الرئيسية للإصدار السابق", en: "Biography and portrait on the earlier homepage" },
       },
       {
         id: uuidv4(),
-        img: "/Images/projects/myWebsite2.png",
+        img: "/Images/projects/myWebsite2.png", alt: { ar: "شبكة المشاريع في معرض الإصدار السابق", en: "Grid of project previews in the earlier portfolio" },
       },
       {
         id: uuidv4(),
-        img: "/Images/projects/pagespeed.png",
+        img: "/Images/projects/pagespeed.png", alt: { ar: "نتيجة قياس أداء الإصدار السابق ومعاينة الصفحة", en: "Performance audit and page preview for the previous version" },
       },
     ],
     Image: myWebSite,
@@ -560,7 +558,7 @@ const projectsData: Project[] = [
     ],
     preview: "Link",
     link: "https://github.com/mhuwaimel/my-website-nextjs",
-    Description_All: "أنشأت هذا الإصدار من موقعي باستخدام Next.js 14 وReact. استخدمت مكونات Shadcn UI لبناء الواجهة وFramer Motion لتحريك عناصرها عند التنقل بين الأعمال.",
+    Description_All: "في هذا الإصدار السابق من موقعي استخدمت Next.js 14 وReact لبناء الصفحة الشخصية وشبكة المشاريع. اعتمدت على مكونات Shadcn UI لتنسيق البطاقات وFramer Motion لتحريك عناصر الواجهة.",
     metaDescription:
       "موقع محمد الهويمل الشخصي باستخدام Next.js 14 وReact، مع مكونات Shadcn UI وحركات Framer Motion.",
     keyWords: [
@@ -577,30 +575,31 @@ const projectsData: Project[] = [
   {
     num: "09",
     id: "sanad-education-platform",
-    updatedAt: "2026-12-18",
+    relatedId: "e-training-management-system",
+    updatedAt: "2026-12-21",
     study: {
-      ar: ["كيف يتدرّب المتعلم؟", "يختار المتعلم اختبارًا مثل القدرات أو STEP، ويتابع دروس الفيديو، ثم يتدرّب على أسئلة تفاعلية ويراجع تقدمه في المنصة."],
-      en: ["Learning workflow", "Learners select a test such as STEP, watch lessons, practise with interactive questions and review progress."],
+      ar: ["كيف يختار المتعلم درس المراجعة؟","تُظهر لوحة المتعلم ملخص نشاطه. وتفصل بطاقات الأداء النتائج حسب الدروس، فيستطيع العودة إلى الجزء الذي يحتاج فيه إلى تدريب إضافي."],
+      en: ["How can a learner choose what to revise?","The dashboard summarises study activity. Lesson-level cards break down performance so learners can return to a topic that needs additional practice."],
     },
     Title: "منصة سند التعليمية",
-    Description: "سند منصة تعليمية متكاملة وجاهزة للإنتاج للتحضير للاختبارات المعيارية. تدعم المنصة اختبار القدرات العامة، قدرات الجامعيين، التحصيلي، اختبار STEP للغة الإنجليزية، دروس فيديو منظّمة، اختبارات تفاعلية بصيغة الاختبارات الرسمية، وتتبعًا شاملًا لتقدم المستخدم.",
+    Description: "دروس فيديو واختبارات تفاعلية ومتابعة للتقدم في القدرات والتحصيلي وSTEP.",
 
     imgs: [
       {
         id: uuidv4(),
-        img: "/Images/projects/sanad-homepage.png",
+        img: "/Images/projects/sanad-homepage.png", alt: { ar: "واجهة سند للتعريف بالتحضير للاختبارات", en: "Sanad landing page for exam preparation" },
       },
       {
         id: uuidv4(),
-        img: "/Images/projects/sanad-dashboard.png",
+        img: "/Images/projects/sanad-dashboard.png", alt: { ar: "لوحة المتعلم وملخص نشاطه الدراسي", en: "Learner dashboard and study activity summary" },
       },
       {
         id: uuidv4(),
-        img: "/Images/projects/sanad-performance.png",
+        img: "/Images/projects/sanad-performance.png", alt: { ar: "بطاقات الأداء حسب الدروس", en: "Lesson-level performance cards" },
       },
       {
         id: uuidv4(),
-        img: "/Images/projects/sanad-sections.png",
+        img: "/Images/projects/sanad-sections.png", alt: { ar: "أقسام الاختبار وقائمة الدروس", en: "Test sections and lesson list" },
       },
     ],
     Image: sanadHomePage,
@@ -614,7 +613,7 @@ const projectsData: Project[] = [
     ],
     preview: "Link",
     link: "https://sanad.study",
-    Description_All: " سند منصة تعليمية متكاملة وجاهزة للإنتاج للتحضير للاختبارات المعيارية. تدعم المنصة اختبار القدرات العامة، قدرات الجامعيين، التحصيلي، اختبار STEP للغة الإنجليزية، دروس فيديو منظّمة، اختبارات تفاعلية بصيغة الاختبارات الرسمية، وتتبعًا شاملًا لتقدم المستخدم.",
+    Description_All: "تجمع سند مواد الاستعداد للقدرات العامة وقدرات الجامعيين والتحصيلي واختبار STEP للغة الإنجليزية. يتنقل المتعلم بين أقسام الاختبار، ويشاهد الدروس ثم يجيب عن أسئلة تفاعلية.",
     metaDescription:
       "منصة سند التعليمية للتحضير للقدرات والتحصيلي وSTEP، مع دروس واختبارات تفاعلية وتتبع لتقدم المتعلم.",
     keyWords: [

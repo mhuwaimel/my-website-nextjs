@@ -22,7 +22,7 @@ export const siteConfig = {
     "معرض أعمال محمد الهويمل",
     "موقع شخصي",
     "ال هويمل",
-    "نعليم الرين",
+    "تعليم الرين",
     "الهويمل",
     "تعليم القويعية",
   ],
@@ -63,7 +63,8 @@ export function createPageMetadata(
       card: "summary_large_image",
       title,
       description,
-      images: [image],
+      creator: "@mohdaziz_9",
+      images: [{ url: image, width: 1200, height: 630, alt: title }],
     },
   };
 }

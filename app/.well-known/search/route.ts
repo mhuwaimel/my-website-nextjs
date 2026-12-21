@@ -41,6 +41,7 @@ export async function GET(request: Request) {
     headers: {
       "Content-Type": "text/markdown; charset=utf-8",
       "Accept-Query": "q",
+      "X-Robots-Tag": "noindex",
       "Cache-Control": "public, max-age=60, s-maxage=300",
     },
   });

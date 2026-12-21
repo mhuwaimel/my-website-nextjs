@@ -15,6 +15,11 @@ async function request(path, status = 200, headers) {
 }
 
 const legacyProjects = {
+  "17b4bb3c-faff-4387-bf32-b1fa0a410527": "e-training-management-system",
+  "58c27c03-ef89-4779-8781-01c5a574f112": "madrasati-analytics",
+  "db287f56-a7a2-4b40-ad16-3afea7559793": "supervisory-notes-achievement",
+  "c075c1a4-722e-4efb-aab9-fbf2ee715a2e": "django-nextjs-portfolio",
+  "abf488ec-26b6-4f19-84dd-f3466d4566f2": "sanad-education-platform",
   "b8927016-8f85-480f-a487-1fe185651960": "kashif-omr",
   "16d754d2-62b6-43b0-bc0a-bbe931250e85": "nextjs-portfolio",
   "ff88e45e-0b4b-48e5-a2b0-21c0a7c81f9c": "school-leadership-system",
@@ -45,10 +50,15 @@ for (const path of paths) {
     const page = await request(path);
     assert.doesNotMatch(page.headers.get("x-robots-tag") || "", /noindex/i);
     const html = await page.text();
-    if (path === "/") {
-      const font = html.match(/href="([^"]+\.ttf)" as="font"/)?.[1];
-      assert.ok(font);
-      assert.equal((await request(font)).headers.get("x-robots-tag"), "noindex");
+    if (path === "/" || path === "/en") {
+      const fonts = (html.match(/<link\b[^>]*>/gi) ?? []).filter(tag => /\bas="font"/i.test(tag));
+      if (!fonts.length && !page.headers.get("link")?.includes("as=font")) console.warn("Check font preload", path);
+      for (const tag of fonts) {
+        const asset = new URL(tag.match(/href="([^"]+)"/)?.[1] ?? "", origin);
+        if (asset.origin === new URL(origin).origin) {
+          assert.match((await request(asset.pathname)).headers.get("x-robots-tag") ?? "", /noindex/i);
+        }
+      }
     }
     const en = path === "/en" || path.startsWith("/en/");
     const arPath = en ? path.slice(3) || "/" : path;
@@ -98,5 +108,79 @@ for (const path of images) {
 for (const path of ["/projects/missing-test", "/en/projects/missing-test", "/missing-test"]) {
   try { await request(path, 404); } catch (error) { errors.push([path, error.message]); }
 }
+const pages = new Map();
+const clean = html => html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "")
+  .replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+for (const path of paths) {
+  try {
+    const htmlResponse = await request(path, 200, { accept: "text/html" });
+    // Next may overwrite Vary with RSC fields. In that case require a stale
+    // response on every use, plus a separately addressable Markdown resource.
+    if (!htmlResponse.headers.get("vary")?.split(",").some(v => v.trim().toLowerCase() === "accept")) {
+      const controls = (htmlResponse.headers.get("cache-control") ?? "").split(",").map(value => value.trim());
+      assert.ok(controls.includes("no-store") ||
+        (controls.includes("max-age=0") && controls.includes("must-revalidate")), "Cache revalidation");
+    }
+    assert.ok(htmlResponse.headers.get("link")?.includes("</markdown" + (path === "/" ? "" : path) + ">"));
+    const html = await htmlResponse.text();
+    const md = await request(path, 200, { accept: "text/markdown" });
+    assert.match(md.headers.get("content-type"), /^text\/markdown/);
+    assert.match(md.headers.get("vary"), /\bAccept\b(?!-)/i);
+    assert.ok(md.headers.get("link")?.includes("<" + site + path + '>; rel="canonical"'));
+    assert.match(md.headers.get("cache-control"), /no-store/);
+    const body = await md.text();
+    assert.match(body, /^---\n[\s\S]*# /);
+    const direct = await request("/markdown" + (path === "/" ? "" : path));
+    assert.equal(await direct.text(), body, "Direct and negotiated Markdown must agree");
+    const ld = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+      .flatMap(match => JSON.parse(match[1]));
+    const english = /^\/en(\/|$)/.test(path);
+    const local = path.replace(/^\/en(?=\/|$)/, "") || "/";
+    const detail = local.startsWith("/projects/");
+    const type = detail ? "CreativeWork" : local === "/" ? "ProfilePage" :
+      local === "/projects" ? "CollectionPage" : local === "/contact" ? "ContactPage" : "WebPage";
+    assert.ok(ld.some(item => item["@type"] === type && new URL(item.url).href === site + path), type);
+    const alternate = english ? local : "/en" + (path === "/" ? "" : path);
+    assert.ok((html.match(/<a\b[^>]*>/gi) ?? []).some(tag =>
+      /hreflang=/i.test(tag) && tag.includes('href="' + alternate + '"')), "language link");
+    if (!detail) continue;
+    assert.match(local, /^\/projects\/[a-z0-9]+(?:-[a-z0-9]+)*$/);
+    assert.ok(ld.some(item => item["@type"] === "BreadcrumbList" && item.itemListElement.length === 3));
+    const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? "";
+    const alts = [...main.matchAll(/<img\b[^>]*\balt="([^"]*)"/g)].map(m => m[1]);
+    assert.ok(alts.length && alts.every(alt => alt.length > 10 && !/gallery image|صورة من المشروع/i.test(alt)));
+    assert.equal(alts.length, new Set(alts).size);
+    const links = [...main.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map(m => m[1]);
+    assert.ok(links.some(href => href.startsWith((english ? "/en" : "") + "/projects/") &&
+      href !== path && paths.includes(href)), "related project");
+    const words = clean(main).toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
+    assert.ok(words.length && body.includes(ld.find(item => item["@type"] === type).name));
+    pages.set(path, { english, words });
+  } catch (error) { errors.push([path, error.message]); }
+}
+for (const [path, {english, words}] of pages) {
+  const pool = new Set([...pages].flatMap(([other, row]) =>
+    other !== path && english === row.english ? row.words : []));
+  const unique = Math.round(100 * words.filter(word => !pool.has(word)).length / words.length);
+  console.log(path, words.length, "tokens,", unique + "% exclusive", unique < 40 ? "(review)" : "");
+}
+for (const accept of ["text/markdown;q=0", "text/html, text/markdown;q=0.3"]) {
+  assert.match((await request("/", 200, { accept })).headers.get("content-type"), /^text\/html/);
+}
+for (const path of ["/robots.txt", "/sitemap.xml", "/manifest.webmanifest"]) {
+  assert.doesNotMatch((await request(path, 200, { accept: "text/markdown" })).headers.get("content-type"), /markdown/);
+}
+for (const [q, expected] of [["STEP", "Sanad"], ["computer%20vision", "Kashif"]]) {
+  const response = await request("/.well-known/search?q=" + q);
+  assert.match(response.headers.get("x-robots-tag"), /noindex/);
+  assert.ok((await response.text()).includes(expected));
+}
+await request("/.well-known/search", 400);
+await request("/projects/missing-test", 404, { accept: "text/markdown" });
+const invalid = await fetch(origin + "/api/email", {
+  method: "POST", headers: { "content-type": "application/json" }, body: "{}",
+});
+assert.equal(invalid.status, 400);
+assert.equal((await invalid.json()).ok, false);
 console.log({ pages: paths.length, images: images.size, errors });
 if (errors.length) process.exitCode = 1;

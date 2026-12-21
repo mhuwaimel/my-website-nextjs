@@ -2,6 +2,10 @@
 > Arabic-first professional portfolio for Mohammed AlHuwimmel, a web developer and educational supervisor in Saudi Arabia.
 
 ## Primary pages
+- [English profile](https://mohamed.sa/en)
+- [English project case studies](https://mohamed.sa/en/projects)
+- [Contact in Arabic](https://mohamed.sa/contact)
+- [Contact in English](https://mohamed.sa/en/contact)
 - [About](https://mohamed.sa/): Professional profile, expertise, and contact details.
 - [Professional experience](https://mohamed.sa/experience): Career timeline in software and educational leadership.
 - [Projects](https://mohamed.sa/projects): Education-technology systems and software case studies.

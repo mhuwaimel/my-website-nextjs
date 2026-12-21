@@ -1,38 +1,17 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
 import Link from "next/link";
+import { Button } from "@/components/ui/button";
 import { usePreferences } from "@/components/providers/PreferencesProvider";
 
-interface ErrorProps {
-  error: Error & { digest?: string };
-  reset: () => void;
-}
-
-export default function Error({ reset }: ErrorProps) {
-  const { t } = usePreferences();
+export default function Error({ reset }: { reset: () => void }) {
+  const { t, isRTL } = usePreferences();
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-[#6936f5] text-white p-4">
-      <div className="max-w-md space-y-6 text-center">
-        <h1 className="text-4xl font-bold animate-bounce">{t.errors.title}</h1>
-        <div className="justify-around flex-1 space-x-6">
-          <Button
-            onClick={reset}
-            variant="outline"
-            className="bg-white text-[#6936f5] hover:bg-gray-100 hover:text-[#6936f5]"
-          >
-            {t.errors.retry}
-          </Button>
-          <Button
-            asChild
-            variant="default"
-            className="bg-white text-[#6936f5] hover:bg-gray-100 hover:text-[#6936f5]"
-          >
-            <Link href="/" className="font-[changa]">
-              {t.errors.home}
-            </Link>
-          </Button>
-        </div>
+    <div role="alert" className="py-16">
+      <h1 className="mb-6 text-destructive">{t.errors.title}</h1>
+      <div className="flex flex-wrap gap-4">
+        <Button onClick={reset}>{t.errors.retry}</Button>
+        <Button asChild variant="paper"><Link href={isRTL ? "/" : "/en"}>{t.errors.home}</Link></Button>
       </div>
     </div>
   );

@@ -1,15 +1,16 @@
 "use client";
 
-import { Loader2 } from "lucide-react";
 import { usePreferences } from "@/components/providers/PreferencesProvider";
+import { Skeleton } from "@/components/ui/skeleton";
 
 export default function Loading() {
   const { t } = usePreferences();
-  // You can add any UI inside Loading, including a Skeleton.
   return (
-    <div className="flex items-center justify-center min-h-screen bg-white">
-      <Loader2 className="w-12 h-12 animate-spin text-[#6936f5]" />
-      <span className="sr-only">{t.repos.loading}</span>
+    <div role="status" className="py-12">
+      <p className="mb-8 text-primary">{t.repos.loading}</p>
+      <div className="grid gap-6 md:grid-cols-2">
+        {[1,2,3,4].map(i => <Skeleton key={i} className="h-40 rounded-sm bg-muted" />)}
+      </div>
     </div>
   );
 }

@@ -1,5 +1,6 @@
+import PageSchema from "@/components/PageSchema";
 import { englishMetadata } from "@/app/en/metadata";
-import PageContent from "@/app/(ar)/contact/page";
+import ContactForm from "@/components/Contact/Contact-Form";
 
 export const metadata = englishMetadata(
   "Contact",
@@ -8,5 +9,10 @@ export const metadata = englishMetadata(
 );
 
 export default function Page() {
-  return <PageContent />;
+  return (
+    <>
+      <PageSchema page="contact" english />
+      <ContactForm />
+    </>
+  );
 }

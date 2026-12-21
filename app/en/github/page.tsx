@@ -1,5 +1,6 @@
+import PageSchema from "@/components/PageSchema";
 import { englishMetadata } from "@/app/en/metadata";
-import PageContent from "@/app/(ar)/github/page";
+import Repositories from "@/components/GitHub/Repositories";
 
 export const revalidate = 86_400;
 
@@ -10,5 +11,10 @@ export const metadata = englishMetadata(
 );
 
 export default function Page() {
-  return <PageContent />;
+  return (
+    <>
+      <PageSchema page="github" english />
+      <Repositories />
+    </>
+  );
 }

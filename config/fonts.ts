@@ -1,34 +1,27 @@
+import localFont from "next/font/local";
 
-import localFont from 'next/font/local'
- 
-export const cairo = localFont({
+export const display = localFont({
+  preload: true,
+  src: "../public/fonts/ElMessiri-VariableFont_wght.woff2",
+  weight: "400 700", variable: "--messiri",
+});
+export const body = localFont({
   preload: false,
-  src: '../public/fonts/Cairo-VariableFont_slnt,wght.ttf',
-})
-export const lateef = localFont({
+  src: "../public/fonts/Mada-VariableFont_wght.woff2",
+  weight: "200 900", variable: "--mada",
+});
+export const englishDisplay = localFont({
   preload: false,
-  src: '../public/fonts/Lateef-Regular.ttf',
-})
-export const mada = localFont({
+  src: "../public/fonts/newsreader.woff2",
+  weight: "600 700", variable: "--newsreader",
+});
+export const englishBody = localFont({
   preload: false,
-  src: '../public/fonts/Mada-VariableFont_wght.ttf',
-})
-export const rakkas = localFont({
+  src: "../public/fonts/sourcesans3.woff2",
+  weight: "400 700", variable: "--source",
+});
+export const mono = localFont({
   preload: false,
-  src: '../public/fonts/Rakkas-Regular.ttf',
-})
-export const vibes = localFont({
-  preload: false,
-  src: '../public/fonts/Vibes-Regular.ttf',
-})
-export const tajawal = localFont({
-  src: '../public/fonts/Tajawal-Regular.ttf',
-})
-export const changa = localFont({
-  preload: false,
-  src: '../public/fonts/Changa-VariableFont_wght.ttf',
-})
-export const almarai = localFont({
-  preload: false,
-  src: '../public/fonts/Almarai-Regular.ttf',
-})
+  src: "../public/fonts/ibmplexmono.woff2",
+  weight: "500", variable: "--plex",
+});

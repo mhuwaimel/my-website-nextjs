@@ -16,6 +16,7 @@ export default function ProjectDetails({ id, english = false }: { id: string; en
   const projectJsonLd = {
     "@context": "https://schema.org",
     "@type": "CreativeWork",
+    inLanguage: english ? "en" : "ar-SA",
     name: project.Title.trim(),
     description: project.Description_All.trim(),
     url: `${base}/projects/${id}`,
@@ -25,7 +26,7 @@ export default function ProjectDetails({ id, english = false }: { id: string; en
     author: {
       "@type": "Person",
       "@id": siteConfig.url + "/#person",
-      name: siteConfig.name,
+      name: english ? "Mohammed AlHuwimmel" : siteConfig.name,
       url: siteConfig.url,
     },
   };
@@ -65,7 +66,7 @@ export default function ProjectDetails({ id, english = false }: { id: string; en
           ),
         }}
       />
-      <ProjectGallery projectId={id} />
+      <article><ProjectGallery project={project} english={english} /></article>
     </>
   );
 }

@@ -1,51 +1,30 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import type { ReactNode } from "react";
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { usePreferences } from "@/components/providers/PreferencesProvider";
 import { useNavItems } from "./Menu";
+import ActiveLink from "./active-link";
 
-export default function MobileMenu({
-  setMobileMenu,
-}: {
-  setMobileMenu: React.Dispatch<React.SetStateAction<boolean>>;
-}) {
+export default function MobileMenu({ children }: { children: ReactNode }) {
+  const { t, dir } = usePreferences();
   const items = useNavItems();
-  const current = usePathname();
-  const pathname = current.replace(/^\/en(?=\/|$)/, "") || "/";
-  const prefix = current === pathname ? "" : "/en";
-
+  const [open, setOpen] = useState(false);
   return (
-    <ul
-      className="absolute inset-s-0 inset-e-0 top-[64px] flex h-[calc(100vh-64px)] w-full flex-col gap-1 p-4 md:hidden"
-      style={{ background: "var(--bg)", borderTop: "1px solid var(--border)" }}
-    >
-      {items.map((item) => {
-        const isActive = item.url === "/" ? pathname === "/" : pathname.startsWith(item.url);
-        return (
-          <li key={item.id}>
-            <Link
-              href={prefix && item.url === "/" ? prefix : prefix + item.url}
-              onClick={() => setMobileMenu(false)}
-              className="flex items-center gap-3 rounded-xl px-5 py-4 text-lg font-bold transition-colors"
-              style={{
-                color: isActive ? "var(--primary)" : "var(--fg)",
-                background: isActive ? "var(--primary-soft)" : "transparent",
-              }}
-            >
-              <span
-                className="star8 inline-block"
-                style={{
-                  width: 14,
-                  height: 14,
-                  background: isActive ? "var(--primary)" : "var(--border)",
-                }}
-                aria-hidden="true"
-              />
-              {item.label}
-            </Link>
-          </li>
-        );
-      })}
-    </ul>
+    <Sheet open={open} onOpenChange={setOpen}>
+      <SheetTrigger asChild>
+        <Button variant="paper" size="icon" className="lg:hidden" aria-label={t.aria.menu}>{children}</Button>
+      </SheetTrigger>
+      <SheetContent dir={dir} side="top" aria-describedby={undefined} className="max-h-dvh overflow-auto">
+        <SheetTitle className="mb-4 text-accent">{t.aria.menu}</SheetTitle>
+        <nav className="grid gap-2">
+          {items.map(item => (
+            <ActiveLink key={item.id} href={item.url} onClick={() => setOpen(false)}>{item.label}</ActiveLink>
+          ))}
+        </nav>
+      </SheetContent>
+    </Sheet>
   );
 }

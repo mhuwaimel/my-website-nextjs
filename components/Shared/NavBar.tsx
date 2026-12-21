@@ -1,126 +1,44 @@
 "use client";
 
-import { useState } from "react";
+import { usePathname } from "next/navigation";
 import Link from "next/link";
-import { AlignLeft, Languages, Moon, Sun, X } from "lucide-react";
-
+import { Menu as MenuIcon, Sun, Moon } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { usePreferences } from "@/components/providers/PreferencesProvider";
 import Menu from "./Menu";
 import MobileMenu from "./MobileMenu";
-import { usePreferences } from "@/components/providers/PreferencesProvider";
-import Image from "next/image";
 
 export default function Navbar() {
   const { dir, theme, t, toggleDir, toggleTheme } = usePreferences();
-  const [mobileMenu, setMobileMenu] = useState(false);
-  const isDark = theme === "dark";
-
+  const rtl = dir === "rtl";
+  const localPath = usePathname().replace(/^\/en(?=\/|$)/, "") || "/";
+  const other = rtl ? (localPath === "/" ? "/en" : "/en" + localPath) : localPath;
   return (
-    <nav
-      className="w-full"
-      style={{
-        background: "color-mix(in srgb, var(--bg) 78%, transparent)",
-        backdropFilter: "saturate(140%) blur(14px)",
-        WebkitBackdropFilter: "saturate(140%) blur(14px)",
-        borderBottom: "1px solid var(--border)",
-      }}
-    >
-      <div className="mx-auto flex h-[64px] max-w-[1180px] items-center justify-between gap-4 px-6 md:h-[74px]">
-        {/* Logo */}
-        <Link
-          href={dir === "rtl" ? "/" : "/en"}
-          className="flex items-center gap-[11px]"
-          style={{ color: "var(--fg)" }}
-        >
-          <span className="relative grid h-[34px] w-[34px] place-items-center">
-            <Image
-              src="/assets/logo32.png"
-              alt={t.aria.logo}
-              preload
-              width={32}
-              height={32}
-              className="aspect-auto"
-            />
-          </span>
-          <span
-            style={{ fontFamily: "vibes", fontSize: "1.5rem" }}
-            className=" text-[1.12rem] font-extrabold tracking-[.01em]"
-          >
-            {t.hero.nickname}
-          </span>
-        </Link>
-
-        {/* Desktop nav */}
-        <Menu />
-
-        {/* Actions */}
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            aria-label={
-              dir === "rtl" ? t.aria.switchToEnglish : t.aria.switchToArabic
-            }
-            title={
-              dir === "rtl" ? t.aria.switchToEnglish : t.aria.switchToArabic
-            }
-            onClick={toggleDir}
-            className="grid h-10 w-10 place-items-center rounded-full transition-colors hover:bg-(--surface2)"
-            style={{
-              color: "var(--fg)",
-              border: "1px solid var(--border)",
-              background: "var(--surface)",
-              boxShadow: "0 0 10px rgba(0, 0, 0, 0.1)",
-              cursor: "pointer",
-            }}
-          >
-            <Languages size={19} aria-hidden="true" />
-          </button>
-
-          <button
-            type="button"
-            aria-label={isDark ? t.aria.switchToLight : t.aria.switchToDark}
-            title={isDark ? t.aria.switchToLight : t.aria.switchToDark}
-            onClick={toggleTheme}
-            className="grid h-10 w-10 place-items-center rounded-full transition-colors hover:bg-(--surface2)"
-            style={{
-              color: "var(--fg)",
-              border: "1px solid var(--border)",
-              background: "var(--surface)",
-              boxShadow: "0 0 10px rgba(0, 0, 0, 0.1)",
-              cursor: "pointer",
-            }}
-          >
-            {isDark ? (
-              <Sun size={19} aria-hidden="true" />
-            ) : (
-              <Moon size={19} aria-hidden="true" />
-            )}
-          </button>
-
-          <Link
-            href={dir === "rtl" ? "/contact" : "/en/contact"}
-            className="hidden items-center gap-2 rounded-xl px-5 py-[11px] text-[0.92rem] font-extrabold transition-transform hover:-translate-y-0.5 md:inline-flex"
-            style={{
-              background: "var(--primary)",
-              color: "var(--on-primary)",
-              boxShadow: "0 8px 22px -8px var(--primary)",
-            }}
-          >
-            {t.getInTouch}
-          </Link>
-
-          <button
-            type="button"
-            aria-label={t.aria.menu}
-            onClick={() => setMobileMenu((v) => !v)}
-            className="grid h-10 w-10 place-items-center rounded-full transition-colors md:hidden"
-            style={{ color: "var(--fg)" }}
-          >
-            {mobileMenu ? <X size={22} /> : <AlignLeft size={24} />}
-          </button>
-        </div>
+    <nav className="page-width flex items-center justify-between gap-2 border-b border-primary py-2 lg:py-4">
+      <Link href={rtl ? "/" : "/en"} className="flex min-h-11 items-center gap-2 text-primary">
+        <span aria-hidden className="wordmark size-8 shrink-0 bg-accent sm:size-11" />
+        <span lang="ar" className="font-display text-lg font-bold sm:text-2xl">{t.hero.nickname}</span>
+      </Link>
+      <Menu />
+      <div className="flex items-center text-primary">
+        <Button size="icon" variant="paper" asChild>
+          <a href={other} hrefLang={rtl ? "en" : "ar"}
+            aria-label={rtl ? t.aria.switchToEnglish : t.aria.switchToArabic}
+            onClick={event => {
+              if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+              event.preventDefault();
+              toggleDir();
+            }}>
+            {rtl ? "EN" : "عربي"}
+          </a>
+        </Button>
+        <span aria-hidden className="h-5 border-s border-border" />
+        <Button size="icon" variant="paper" onClick={toggleTheme}
+          aria-label={theme === "dark" ? t.aria.switchToLight : t.aria.switchToDark}>
+          {theme === "dark" ? <Sun /> : <Moon />}
+        </Button>
+        <MobileMenu><MenuIcon /></MobileMenu>
       </div>
-
-      {mobileMenu && <MobileMenu setMobileMenu={setMobileMenu} />}
     </nav>
   );
 }

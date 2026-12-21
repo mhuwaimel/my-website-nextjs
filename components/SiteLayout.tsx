@@ -1,5 +1,6 @@
 import "@/app/globals.css";
 import type { ReactNode } from "react";
+import { noFlashScript } from "@/components/Shared/theme-script";
 import NextTopLoader from "nextjs-toploader";
 import Script from "next/script";
 import { Toaster } from "sonner";
@@ -11,13 +12,15 @@ import ScrollToTop from "@/components/Shared/ScrollToTop";
 
 import { siteConfig, languageLinks } from "@/config/seo";
 import type { Metadata } from "next";
-import { tajawal } from "@/config/fonts";
-import GoogleAnalyticsWithSuspense from "@/components/GoogleAnalytics";
+import { body, display, englishBody, englishDisplay, mono } from "@/config/fonts";
+import Analytics from "@/components/GoogleAnalytics";
 import { searchEndpointMetadata } from "@/lib/agent-search";
 
 const agentSearch = searchEndpointMetadata();
 
 export const metadata: Metadata = {
+  creator: siteConfig.name,
+  publisher: siteConfig.name,
   applicationName: siteConfig.name,
   metadataBase: new URL(siteConfig.url),
   robots: {
@@ -65,18 +68,8 @@ export const metadata: Metadata = {
 export const viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#6936f5",
+  themeColor: "#135444",
 };
-
-// Applied before hydration so direction + theme never flash on first paint.
-const noFlashScript = `
-(function(){try{
-  var t=localStorage.getItem('pref-theme');
-  var html=document.documentElement;
-  if(t==='dark'){html.classList.add('dark');html.setAttribute('data-theme','dark');}
-  else if(t==='light'){html.setAttribute('data-theme','light');}
-}catch(e){}})();
-`;
 
 export default function SiteLayout({ children, english = false }: { children: ReactNode; english?: boolean }) {
   return (
@@ -95,41 +88,44 @@ export default function SiteLayout({ children, english = false }: { children: Re
         <meta name="agent:documentation" content={agentSearch.documentation} />
         <script dangerouslySetInnerHTML={{ __html: noFlashScript }} />
         <Script
-          defer
+          strategy="lazyOnload"
           src="https://cloud.umami.is/script.js"
-          data-website-id="3f49fb09-bc89-49e7-9897-061308b825c6"
+          data-website-id={process.env.NEXT_PUBLIC_UMAMI_TRACKING_ID || "3f49fb09-bc89-49e7-9897-061308b825c6"}
         />
       </head>
       <body
-        className={`${tajawal.className} antialiased`}
+        className={`${body.variable} ${display.variable} ${englishBody.variable} ${englishDisplay.variable} ${mono.variable} antialiased`}
         suppressHydrationWarning
       >
         <PreferencesProvider defaultDir={english ? "ltr" : "rtl"} defaultTheme="light">
           <NextTopLoader
-            color="#6936f5"
+            color="var(--accent)"
             height={3}
             showSpinner={false}
-            shadow="0 0 10px #6936f5"
+            shadow={false}
           />
 
           <div className="flex min-h-screen flex-col">
-            <header className="sticky top-0 z-50">
+            <a href="#content" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:start-3 focus:z-60 focus:bg-background focus:p-3">
+              {english ? "Skip to content" : "انتقل إلى المحتوى"}
+            </a>
+            <header className="sticky top-0 z-50 bg-background">
               <Navbar />
             </header>
 
-            <main className="grow">
-              <div className="mx-auto w-full max-w-[1180px] px-6">
+            <main id="content" className="grow">
+              <div className="page-width">
                 {children}
               </div>
             </main>
 
-            <Footer />
+            <Footer english={english} />
             <ScrollToTop />
           </div>
 
-          <Toaster richColors position="top-center" />
+          <Toaster position="top-center" dir={english ? "ltr" : "rtl"} toastOptions={{ classNames: { toast: "!bg-background !text-foreground !border-rule", description: "!text-muted-foreground", error: "!text-destructive" } }} />
         </PreferencesProvider>
-        <GoogleAnalyticsWithSuspense
+        <Analytics
           ga_id={process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS || ""}
         />
       </body>

@@ -1,3 +1,4 @@
+import PageSchema from "@/components/PageSchema";
 import ContactForm from "@/components/Contact/Contact-Form";
 import { createPageMetadata } from "@/config/seo";
 
@@ -8,5 +9,10 @@ export const metadata = createPageMetadata(
 );
 
 export default function ContactPage() {
-  return <ContactForm />;
+  return (
+    <>
+      <PageSchema page="contact" />
+      <ContactForm />
+    </>
+  );
 }

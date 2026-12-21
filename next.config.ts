@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Both language trees have their own root layout. Share a fallback for unmatched URLs.
+  experimental: { globalNotFound: true },
   async headers() {
     return [
       // Keep rendering and preview resources crawlable so bots can read noindex.
@@ -10,24 +12,6 @@ const nextConfig: NextConfig = {
           headers: [{ key: "X-Robots-Tag", value: "noindex" }],
         }),
       ),
-      {
-        source: "/",
-        headers: [
-          {
-            key: "Link",
-            value: '</llms.txt>; rel="describedby"',
-          },
-        ],
-      },
-      {
-        source: "/en",
-        headers: [
-          {
-            key: "Link",
-            value: '</llms.txt>; rel="describedby"',
-          },
-        ],
-      },
       {
         source: "/:path*",
         headers: [

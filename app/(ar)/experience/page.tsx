@@ -1,3 +1,4 @@
+import PageSchema from "@/components/PageSchema";
 import ExperienceCard from "@/components/Experience/ExperienceCard";
 import { createPageMetadata } from "@/config/seo";
 import resumeData from "@/data/experience";
@@ -9,5 +10,10 @@ export const metadata = createPageMetadata(
 );
 
 export default function ExperiencePage() {
-  return <ExperienceCard resumeData={resumeData} />;
+  return (
+    <>
+      <PageSchema page="experience" />
+      <ExperienceCard resumeData={resumeData} />
+    </>
+  );
 }

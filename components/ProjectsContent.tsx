@@ -22,6 +22,6 @@ export default function ProjectsPage({ english = false }: { english?: boolean })
     <script type="application/ld+json" dangerouslySetInnerHTML={{
       __html: JSON.stringify(collection).replace(/</g, "\\u003c"),
     }} />
-    <ProjectsGrid />
+    <ProjectsGrid english={english} />
   </>;
 }

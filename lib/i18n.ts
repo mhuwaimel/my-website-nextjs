@@ -28,11 +28,12 @@ export const dict = {
     hero: {
       name: "محمد بن عبدالعزيز الهويمل",
       nickname: "محمد الهويمل",
-      bio: "بدأت رحلتي المهنية بست سنوات مبرمجاً في شركات وطنية كبرى، ثم انتقلت إلى التربية والتعليم معلّماً للحاسب الآلي، ومنذ سنوات أمارس دوراً قيادياً وإشرافياً في الميدان التعليمي، أوازن فيه بين الخبرة التقنية وقيادة الفرق وتحقيق الأهداف التربوية.",
+      profession: "مطور برمجيات ومشرف تربوي في السعودية",
+      bio: "أبني أدوات لتصحيح الاختبارات وتحليل أداء المدارس. بدأت مبرمجًا لست سنوات في شركات وطنية، ثم علّمت الحاسب الآلي وانتقلت إلى الإشراف التربوي وقيادة الفرق.",
       portraitAlt: "صورة محمد عبدالعزيز الهويمل",
     },
     role: "أب لـ (ليان - عبدالعزيز - زياد - سعود - ديم)",
-    stats: { years: "سنة خبرة", roles: "منصباً مهنياً", projects: "مشاريع رقمية" },
+    stats: { years: "سنة خبرة", roles: "منصباً مهنياً", projects: "مشاريع معروضة" },
     form: {
       name: "الاسم", email: "البريد الإلكتروني", subject: "الموضوع", message: "الرسالة",
       send: "إرسال الرسالة", sending: "جارٍ الإرسال…", sent: "تم الإرسال ✓",
@@ -78,11 +79,12 @@ export const dict = {
     hero: {
       name: "Mohammed AbdulAziz AlHuwimmel",
       nickname: "محمد الهويمل",
-      bio: "I began my career with six years as a programmer at leading national companies, then moved into education as a computer teacher. For years, I have held leadership and supervisory roles in the education sector, balancing technical expertise, team leadership, and the achievement of educational goals.",
+      profession: "Software developer and educational supervisor in Saudi Arabia",
+      bio: "I build tools for automated grading and school performance analysis. After six years as a programmer, I taught computer science and moved into educational supervision and team leadership.",
       portraitAlt: "Portrait of Mohammed AlHuwimmel",
     },
     role: "Father of Layan, Abdulaziz, Ziyad, Saud, and Deem",
-    stats: { years: "Years of experience", roles: "Professional roles", projects: "Digital projects" },
+    stats: { years: "Years of experience", roles: "Professional roles", projects: "Listed projects" },
     form: {
       name: "Name", email: "Email", subject: "Subject", message: "Message",
       send: "Send message", sending: "Sending…", sent: "Sent ✓",

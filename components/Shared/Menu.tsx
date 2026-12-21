@@ -23,10 +23,10 @@ export function useNavItems(): NavItem[] {
 export default function Menu() {
   const items = useNavItems();
   return (
-    <ul className="hidden items-center gap-1.5 md:flex">
+    <ul className="hidden items-center gap-7 lg:flex">
       {items.map((item) => (
         <li key={item.id}>
-          <ActiveLink href={item.url} exact={item.url === "/experience" ? false : item.url === "/"}>
+          <ActiveLink href={item.url}>
             {item.label}
           </ActiveLink>
         </li>

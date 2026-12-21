@@ -1,10 +1,10 @@
 "use client";
 
-import Link from "next/link";
-import { Star, GitFork, ExternalLink } from "lucide-react";
-import { StarMark } from "@/components/Shared/StarMark";
-import { Reveal } from "@/components/Shared/Reveal";
+import { ExternalLink, GitFork, Star } from "lucide-react";
 import { usePreferences } from "@/components/providers/PreferencesProvider";
+import { Chapter } from "@/components/Shared/Chapter";
+import { Badge } from "@/components/ui/badge";
+import { Card } from "@/components/ui/card";
 
 export interface GitHubRepo {
   id: number;
@@ -16,95 +16,43 @@ export interface GitHubRepo {
   html_url: string;
 }
 
-const LANG_COLORS: Record<string, string> = {
-  JavaScript: "#f1e05a",
-  TypeScript: "#3178c6",
-  Python: "#3572A5",
-  "C#": "#178600",
-  HTML: "#e34c26",
-  CSS: "#563d7c",
-  "Jupyter Notebook": "#DA5B0B",
-  Vue: "#41b883",
-  Shell: "#89e051",
-};
-
-export default function GitHubProjectList({
-  repositories,
-}: {
-  repositories: GitHubRepo[];
-}) {
-  const { t } = usePreferences();
-
+export default function GitHubProjectList({ repositories }: { repositories: GitHubRepo[] }) {
+  const { t, isRTL } = usePreferences();
   return (
-    <section id="github" className="py-16">
-      <Reveal className="mb-10">
-        <div
-          className="mb-2.5 inline-flex items-center gap-[9px] text-[0.82rem] font-extrabold tracking-[.06em]"
-          style={{ color: "var(--primary)" }}
-        >
-          <StarMark size={13} />
-          {t.sections.ghKicker}
+    <Chapter number={isRTL ? "٠٤" : "04"} label={t.sections.ghKicker}>
+      <h1 id="github">{t.sections.ghTitle}</h1>
+      <p className="mb-8 text-muted-foreground">{t.sections.ghSub}</p>
+      {!repositories.length && (
+        <div className="border-y py-8">
+          <p role="status" className="text-destructive">{t.repos.error}</p>
+          <a className="ink-link" href="https://github.com/mhuwaimel">
+            {isRTL ? "تصفح مستودعات محمد الهويمل على GitHub" : "Browse Mohammed’s repositories on GitHub"}
+          </a>
+          <a className="ink-link block" href={isRTL ? "/projects" : "/en/projects"}>
+            {isRTL ? "استعرض دراسات المشاريع" : "Read the project case studies"}
+          </a>
         </div>
-        <h1 className="m-0 font-[Cairo] text-[clamp(1.7rem,4vw,2.6rem)] font-black">
-          {t.sections.ghTitle}
-        </h1>
-        <p className="m-0 mt-2.5 max-w-[54ch] text-[1.02rem]" style={{ color: "var(--muted)" }}>
-          {t.sections.ghSub}
-        </p>
-      </Reveal>
-
-      {repositories.length === 0 && (
-        <p className="py-8 text-center text-sm" style={{ color: "#ef4444" }}>
-          {t.repos.error}
-        </p>
       )}
-
-      <div className="grid grid-cols-1 gap-[22px] sm:grid-cols-2 lg:grid-cols-3">
-        {repositories.map((repo, i) => (
-          <Link
-            key={repo.id}
-            href={repo.html_url}
-            target="_blank"
-            rel="noreferrer"
-            aria-label={t.viewOnGithub}
-            className="reveal group flex flex-col gap-[13px] rounded-2xl p-[22px] no-underline transition-all duration-300 hover:translate-y-[-5px]"
-            data-visible="true"
-            style={{ background: "var(--surface)", border: "1px solid var(--border)", color: "var(--fg)", transitionDelay: `${Math.min(i, 6) * 0.05}s` }}
-          >
-            <div className="flex items-center gap-2.5">
-              <StarMark size={18} gradient />
-              <span
-                dir="ltr"
-                className="break-all font-[Cairo] text-[1rem] font-extrabold [unicode-bidi:isolate]"
-                style={{ color: "var(--primary)" }}
-              >
-                {repo.name}
-              </span>
-            </div>
-            <p className="m-0 flex-1 text-[0.9rem] leading-[1.7]" style={{ color: "var(--muted)" }}>
-              {repo.description || "—"}
-            </p>
-            <div className="flex items-center gap-[18px] text-[0.83rem] font-semibold" style={{ color: "var(--muted)" }}>
-              {repo.language && (
-                <span className="inline-flex items-center gap-[7px]">
-                  <span
-                    className="h-[11px] w-[11px] rounded-full"
-                    style={{ background: LANG_COLORS[repo.language] ?? "var(--muted)" }}
-                  />
-                  {repo.language}
-                </span>
-              )}
-              <span dir="ltr" className="inline-flex items-center gap-1.5">
-                <Star size={13} /> {repo.stargazers_count}
-              </span>
-              <span dir="ltr" className="inline-flex items-center gap-1.5">
-                <GitFork size={13} /> {repo.forks_count}
-              </span>
-              <ExternalLink size={14} className="ms-auto opacity-0 transition-opacity group-hover:opacity-100" />
-            </div>
-          </Link>
+      <div className="grid gap-x-10 md:grid-cols-2">
+        {repositories.map(repo => (
+          <Card key={repo.id}>
+            <a href={repo.html_url} target="_blank" rel="noreferrer"
+              aria-label={repo.name + " — " + t.viewOnGithub}
+              className="group flex h-full flex-col gap-3 py-6">
+              <h2 className="flex items-center justify-between gap-4 text-xl text-primary">
+                <bdi className="font-mono group-hover:underline" dir="ltr">{repo.name}</bdi>
+                <ExternalLink size={20} className="shrink-0 rtl:-scale-x-100" />
+              </h2>
+              <p dir="auto" className="text-muted-foreground">{repo.description || "—"}</p>
+              <div className="mt-auto flex flex-wrap items-center gap-5 text-base">
+                {repo.language && <Badge variant="tech" dir="ltr">{repo.language}</Badge>}
+                <span className="inline-flex items-center gap-2"><Star size={16} aria-label={isRTL ? "النجوم" : "Stars"} />{repo.stargazers_count}</span>
+                <span className="inline-flex items-center gap-2"><GitFork size={16} aria-label={isRTL ? "التفرعات" : "Forks"} />{repo.forks_count}</span>
+              </div>
+            </a>
+          </Card>
         ))}
       </div>
-    </section>
+    </Chapter>
   );
 }

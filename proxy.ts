@@ -42,12 +42,31 @@ export function proxy(request: NextRequest) {
 
   if (shouldRedirect) return NextResponse.redirect(url, 308);
 
-  if (url.pathname !== "/markdown" && !url.pathname.startsWith("/markdown/") && request.headers.get("accept")?.includes("text/markdown")) {
-    url.pathname = `/markdown${url.pathname}`;
-    return NextResponse.rewrite(url);
-  }
+  const page = /^\/(?:en(?:\/|$))?(?:projects(?:\/[a-z0-9-]+)?|experience|contact|github)?$/.test(url.pathname);
+  if (!page || !["GET", "HEAD"].includes(request.method)) return NextResponse.next();
 
-  return NextResponse.next();
+  const ranges = (request.headers.get("accept") ?? "").toLowerCase().split(",");
+  function quality(type: string) {
+    return Math.max(0, ...ranges.map(range => {
+      const [mime, ...params] = range.split(";").map(value => value.trim());
+      if (mime !== type) return 0;
+      const q = params.find(param => param.startsWith("q="));
+      const weight = q ? Number(q.slice(2)) : 1;
+      return weight >= 0 && weight <= 1 ? weight : 0;
+    }));
+  }
+  const markdown = quality("text/markdown") > quality("text/html");
+  if (markdown) url.pathname = "/markdown" + (url.pathname === "/" ? "" : url.pathname);
+  const response = markdown ? NextResponse.rewrite(url) : NextResponse.next();
+  // App Router can replace Vary on HTML. Require revalidation even in that case.
+  response.headers.append("Vary", "Accept");
+  if (!markdown) {
+    response.headers.set("Cache-Control", "public, max-age=0, must-revalidate");
+    response.headers.set("Link", "</markdown" + (url.pathname === "/" ? "" : url.pathname)
+      + '>; rel="alternate"; type="text/markdown"'
+      + (url.pathname === "/" || url.pathname === "/en" ? ', </llms.txt>; rel="describedby"' : ""));
+  }
+  return response;
 }
 
 export const config = {

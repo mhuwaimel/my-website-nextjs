@@ -7,7 +7,7 @@ export default function Home({ english = false }: { english?: boolean }) {
     "@type": "Person",
     "@id": `${siteConfig.url}/#person`,
     name: english ? "Mohammed AlHuwimmel" : siteConfig.name,
-    alternateName: "Mohammed AlHuwimmel",
+    alternateName: english ? siteConfig.name : "Mohammed AlHuwimmel",
     url: siteConfig.url,
     image: `${siteConfig.url}/assets/hero.jpg`,
     description: english ? "Software developer and educational supervisor in Saudi Arabia." : siteConfig.description,
@@ -16,7 +16,7 @@ export default function Home({ english = false }: { english?: boolean }) {
       "https://github.com/mhuwaimel",
       "https://www.linkedin.com/in/mhuwimmel/",
     ],
-    knowsAbout: [
+    knowsAbout: english ? ["Programming", "Web development", "Educational technology", "Educational supervision"] : [
       "البرمجة",
       "تطوير الويب",
       "الأنظمة التعليمية",
@@ -27,10 +27,21 @@ export default function Home({ english = false }: { english?: boolean }) {
   const websiteJsonLd = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: english ? "Mohammed AlHuwimmel" : siteConfig.name,
+    "@id": siteConfig.url + "/#website",
+    name: siteConfig.name,
+    alternateName: "Mohammed AlHuwimmel",
+    url: siteConfig.url + "/",
+    inLanguage: ["ar-SA", "en"],
+    publisher: { "@id": `${siteConfig.url}/#person` },
+  };
+
+  const profile = {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
     url: siteConfig.url + (english ? "/en" : "/"),
     inLanguage: english ? "en" : "ar-SA",
-    publisher: { "@id": `${siteConfig.url}/#person` },
+    mainEntity: { "@id": personJsonLd["@id"] },
+    isPartOf: { "@id": websiteJsonLd["@id"] },
   };
 
   return (
@@ -38,10 +49,10 @@ export default function Home({ english = false }: { english?: boolean }) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify([personJsonLd, websiteJsonLd]).replace(/</g, "\\u003c"),
+          __html: JSON.stringify([personJsonLd, websiteJsonLd, profile]).replace(/</g, "\\u003c"),
         }}
       />
-      <Hero />
+      <Hero english={english} />
     </>
   );
 }

@@ -1,12 +1,20 @@
 import { searchEndpointMetadata } from "@/lib/agent-search";
+import { siteConfig } from "@/config/seo";
+import projects from "@/data/projects";
+import experiences from "@/data/experience";
+import { getLocalizedProject, getLocalizedExperience } from "@/lib/localized-content";
+import { dict } from "@/lib/i18n";
 
 const siteName = "Mohammed AlHuwimmel";
-const siteUrl = "https://mohamed.sa";
+const siteUrl = siteConfig.url;
 const agent = searchEndpointMetadata();
 
 function getPage(pathname: string): { title: string; description: string; body: string } | null {
   const english = pathname === "/en" || pathname.startsWith("/en/");
-  const path = pathname.replace(/^\/en/, "") || "/";
+  const path = pathname.replace(/^\/en(?=\/|$)/, "") || "/";
+  const dir = english ? "ltr" : "rtl";
+  const base = siteUrl + (english ? "/en" : "");
+  const hero = dict[dir].hero;
 
   if (path === "/" || path === "") {
     return {
@@ -14,9 +22,9 @@ function getPage(pathname: string): { title: string; description: string; body: 
       description: english
         ? "Explore my work in web development, educational supervision, school administration and learning analytics."
         : "تعرف على أعمالي في تطوير الويب والإشراف التربوي والإدارة المدرسية وتحليلات التعلم.",
-      body: english
-        ? `# ${siteName}\n\nSoftware developer and educational supervisor.\n\n[Explore my projects](${siteUrl}/en/projects) · [Experience](${siteUrl}/en/experience) · [Contact](${siteUrl}/en/contact)`
-        : `# محمد الهويمل\n\nمطور برمجيات ومشرف تربوي.\n\n[المشاريع](${siteUrl}/projects) · [الخبرات](${siteUrl}/experience) · [تواصل معي](${siteUrl}/contact)`,
+      body: [`# ${hero.name}`, hero.profession, hero.bio,
+        ...(["projects", "experience", "github", "contact"] as const)
+          .map(key => `[${dict[dir].pageTitles[key]}](${base}/${key})`)].join("\n\n"),
     };
   }
 
@@ -26,19 +34,38 @@ function getPage(pathname: string): { title: string; description: string; body: 
       description: english
         ? "Explore web applications for school leadership, teacher training, automated grading and educational analytics."
         : "مجموعة من مشاريع البرمجيات والتعليم.",
-      body: english
-        ? `# Projects\n\n[View all projects](${siteUrl}/en/projects)`
-        : `# المشاريع\n\n[عرض جميع المشاريع](${siteUrl}/projects)`,
+      body: ["# " + dict[dir].pageTitles.projects, ...projects.map(source => {
+        const p = getLocalizedProject(source, dir);
+        return `- [${p.Title}](${base}/projects/${p.id}) — ${p.Description.trim()}`;
+      })].join("\n"),
     };
   }
 
+  if (path.startsWith("/projects/")) {
+    const source = projects.find(p => path === "/projects/" + p.id);
+    if (!source) return null;
+    const p = getLocalizedProject(source, dir);
+    const [question, answer] = p.study[english ? "en" : "ar"];
+    return {
+      title: p.Title, description: english ? p.Description : p.metaDescription,
+      body: ["# " + p.Title, p.Description_All.trim(), "## " + question, answer,
+        "## " + dict[dir].project.technologies, p.techStack.map(item => item.name).join(", "),
+        `[${dict[dir].pageTitles.projects}](${base}/projects)`].join("\n\n"),
+    };
+  }
+  if (path === "/github") {
+    const title = dict[dir].sections.ghTitle;
+    const description = dict[dir].sections.ghSub;
+    return { title, description, body: `# ${title}\n\n${description}\n\n[mhuwaimel](${siteConfig.links.github})` };
+  }
   if (path === "/experience") {
     return {
       title: english ? "Experience" : "الخبرات",
       description: english ? "Professional experience in software development and education." : "الخبرات المهنية في تطوير البرمجيات والتعليم.",
-      body: english
-        ? `# Experience\n\n[View my professional experience](${siteUrl}/en/experience)`
-        : `# الخبرات\n\n[استعرض خبراتي المهنية](${siteUrl}/experience)`,
+      body: ["# " + dict[dir].pageTitles.experience, ...experiences.map(source => {
+        const job = getLocalizedExperience(source, dir);
+        return ["## " + job.position, job.Place, job.Description].filter(Boolean).join("\n\n");
+      })].join("\n\n"),
     };
   }
 

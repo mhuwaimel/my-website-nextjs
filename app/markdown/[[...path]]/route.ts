@@ -1,5 +1,6 @@
 import { NextRequest } from "next/server";
 import { renderPageMarkdown } from "@/lib/markdown";
+import { siteConfig } from "@/config/seo";
 
 export const dynamic = "force-dynamic";
 
@@ -15,6 +16,8 @@ export async function GET(request: NextRequest) {
   }
 
   const headers = new Headers({
+    "Cache-Control": "private, no-store",
+    Link: "<" + siteConfig.url + pathname + '>; rel="canonical"',
     "Content-Type": "text/markdown; charset=utf-8",
     Vary: "Accept",
   });

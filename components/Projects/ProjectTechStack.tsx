@@ -9,31 +9,30 @@ import { usePreferences } from "@/components/providers/PreferencesProvider";
 function ProjectTechStack({ project }: { project: Project }) {
   const { t } = usePreferences();
   return (
-    <ul className="flex flex-wrap gap-[6px]">
+    <ul className="flex flex-wrap items-center gap-2">
       {project.techStack.map((item, index) => {
+        const isLast = index === project.techStack.length - 1;
         return (
-          <li key={index} className="flex mb-2  dark:text-ternary-light ">
-            <span className="text-[11.5px] font-bold md:font-light md:text-lg  text-[#6936f5]">
+          <li key={index} className="flex items-center text-muted-foreground">
+            <span dir="auto" className="font-mono text-sm font-medium text-primary">
               {item.name}
             </span>
-            {index !== project.techStack.length - 1 && ","}
+            {!isLast && ","}
+            {isLast && project.link && (
+              <Link
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ink-link ms-2 shrink-0"
+                href={project.link}
+                aria-label={t.project.projectLink}
+                title={t.project.projectLink}
+              >
+                <Link2 size={18} aria-hidden="true" />{t.project.projectLink}
+              </Link>
+            )}
           </li>
         );
       })}
-      {project.link && (
-        <li>
-          <Link
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mr-4 text-left"
-            href={project.link}
-            aria-label={t.project.projectLink}
-            title={t.project.projectLink}
-          >
-            <Link2 className="text-3xl font-extrabold" />
-          </Link>
-        </li>
-      )}
     </ul>
   );
 }

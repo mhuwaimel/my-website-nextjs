@@ -1,38 +1,30 @@
-"use client";
-
-import projectsData from "@/data/projects";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import projects from "@/data/projects";
 import ProjectItem from "./ProjectItem";
-import { Reveal } from "@/components/Shared/Reveal";
-import { StarMark } from "@/components/Shared/StarMark";
-import { usePreferences } from "@/components/providers/PreferencesProvider";
+import { Chapter } from "@/components/Shared/Chapter";
+import { dict } from "@/lib/i18n";
 import { getLocalizedProject } from "@/lib/localized-content";
 
-export default function ProjectsGrid() {
-  const { dir, t } = usePreferences();
-
+export default function ProjectsGrid({ english, preview = false }: { english: boolean; preview?: boolean }) {
+  const dir = english ? "ltr" : "rtl";
+  const t = dict[dir];
+  const list = preview ? projects.filter(p => ["kashif-omr", "sanad-education-platform", "madrasati-analytics"].includes(p.id)).reverse() : projects;
   return (
-    <section id="work" className="py-16">
-      <Reveal className="mb-10">
-        <div
-          className="mb-2.5 inline-flex items-center gap-[9px] text-[0.82rem] font-extrabold tracking-[.06em]"
-          style={{ color: "var(--primary)" }}
-        >
-          <StarMark size={13} />
-          {t.sections.workKicker}
-        </div>
-        <h1 className="m-0 font-[Cairo] text-[clamp(1.7rem,4vw,2.6rem)] font-black">
-          {t.sections.workTitle}
-        </h1>
-        <p className="m-0 mt-2.5 max-w-[54ch] text-[1.02rem]" style={{ color: "var(--muted)" }}>
-          {t.sections.workSub}
-        </p>
-      </Reveal>
-
-      <div className="grid grid-cols-1 gap-[26px] sm:grid-cols-2 lg:grid-cols-3">
-        {projectsData.map((project, index) => (
-          <ProjectItem featured={index === 0} key={project.id ?? index} {...getLocalizedProject(project, dir)} />
+    <Chapter number={english ? "02" : "٠٢"} label={t.nav.work}>
+      <div id="work" className="mb-8">
+        {preview ? <h2 className="text-primary">{t.sections.workKicker}</h2> : <h1>{t.sections.workTitle}</h1>}
+        <p className="text-muted-foreground">{t.sections.workSub}</p>
+      </div>
+      <div className="grid gap-8 md:grid-cols-2">
+        {list.map((p, index) => (
+          <ProjectItem key={p.id} project={getLocalizedProject(p, dir)} featured={index === 0}
+            english={english} preview={preview} />
         ))}
       </div>
-    </section>
+      {preview && <Link className="ink-link mt-8" href={english ? "/en/projects" : "/projects"}>
+        {english ? "View all projects" : "استعراض جميع المشاريع"}<ArrowRight className="rtl:rotate-180" size={20} />
+      </Link>}
+    </Chapter>
   );
 }
